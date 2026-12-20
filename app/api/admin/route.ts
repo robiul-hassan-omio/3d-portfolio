@@ -4,7 +4,6 @@ import {
   command,
   deny,
   identify,
-  matches,
   ok,
   snapshot,
 } from "@/lib/server";
@@ -17,21 +16,11 @@ export async function POST(req: Request) {
     if (Number(req.headers.get("content-length")) > 900000)
       return deny("Too large", 413);
     const actor = await identify(db, req);
-    if (!actor) return deny("Sign in with email, password and TOTP");
+    if (!actor) return deny("Sign in with email and password");
     const parsed = command.safeParse(await req.json());
     if (!parsed.success)
       return deny("Invalid input. Check the form fields.", 400);
     const a = parsed.data;
-    if (a.action === "bootstrap") {
-      if (!(await allow(db, req, "bootstrap", 4)) || !matches(a.token))
-        return deny();
-      const r = await db.rpc("drive_grant", {
-        p_actor: actor.id,
-        p_target: actor.id,
-        p_role: "owner",
-      });
-      return r.error ? deny() : ok({ claimed: true });
-    }
     if (!actor.role) return deny("A site owner must grant access first.");
     if (a.action === "role") {
       if (actor.role !== "owner") return deny();

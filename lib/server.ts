@@ -1,7 +1,7 @@
 import "server-only";
 import type { Database } from "./database.types";
 import { createClient } from "@supabase/supabase-js";
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHmac } from "node:crypto";
 import { z } from "zod";
 import { initial, type Site } from "./defaults";
 import { siteSchema } from "./schema";
@@ -62,14 +62,6 @@ export function digest(value: string) {
   const salt = process.env.ANALYTICS_SALT || process.env.SUPABASE_SECRET_KEY!;
   return createHmac("sha256", salt).update(value).digest("hex");
 }
-export function matches(token: string) {
-  const expected = process.env.ADMIN_BOOTSTRAP_TOKEN;
-  return (
-    !!expected &&
-    expected.length >= 32 &&
-    timingSafeEqual(Buffer.from(digest(token)), Buffer.from(digest(expected)))
-  );
-}
 export async function allow(db: DB, req: Request, kind: string, max = 30) {
   const origin = req.headers.get("origin");
   if (origin && new URL(origin).host !== req.headers.get("host")) return false;
@@ -95,11 +87,9 @@ export async function identify(db: DB, req: Request, admin = true) {
   const claims = data?.claims;
   if (
     claims?.sub !== user.id ||
-    claims.aal !== "aal2" ||
     !claims.amr?.some(
       (x) => (typeof x === "string" ? x : x.method) === "password",
-    ) ||
-    !claims.amr?.some((x) => (typeof x === "string" ? x : x.method) === "totp")
+    )
   )
     return;
   const { data: record } = await db
@@ -110,10 +100,6 @@ export async function identify(db: DB, req: Request, admin = true) {
   return { id: user.id, role: record?.role as "owner" | "editor" | undefined };
 }
 export const command = z.discriminatedUnion("action", [
-  z.strictObject({
-    action: z.literal("bootstrap"),
-    token: z.string().min(32).max(300),
-  }),
   z.strictObject({
     action: z.literal("read"),
     id: z.number().int().positive().optional(),

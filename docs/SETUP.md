@@ -31,7 +31,7 @@ if (!(Test-Path .env.local)) { Copy-Item .env.example .env.local }
 notepad .env.local
 ```
 
-Fill the file with the project URL, browser publishable key and server secret from the dashboard Connect / API Keys settings. Keep the secret key and bootstrap token out of NEXT_PUBLIC variables. The final two values must be independent random strings. In modern PowerShell, run this twice and paste one result into each private setting. Never paste these values into chat.
+Fill the file with the project URL, browser publishable key and server secret from the dashboard Connect / API Keys settings. Keep the secret key out of NEXT_PUBLIC variables. Generate a random analytics salt with this command. Never paste these values into chat.
 
 ```powershell
 $bytes = New-Object byte[] 32
@@ -44,21 +44,19 @@ $generator.Dispose()
 - NEXT_PUBLIC_SUPABASE_URL holds the project URL.
 - NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY holds the publishable key.
 - SUPABASE_SECRET_KEY holds the server secret with service-role privileges.
-- ADMIN_BOOTSTRAP_TOKEN is consumed logically by a one-row claim in the database.
-- ANALYTICS_SALT is the second random value. Keep it stable.
+- ANALYTICS_SALT is the random value. Keep it stable.
 
-Restart the dev server after changing variables. Production needs a new build. In Supabase Authentication enable Email with confirmation and TOTP verification and enrollment. Set the Site URL to https://3d-portfolio-sand-beta.vercel.app. Allow the exact /admin and /courses redirects on that domain and on http://localhost:3000. Use production environment variables on the production project only.
+Restart the dev server after changing variables. Production needs a new build. In Supabase Authentication enable Email with confirmation. Set the Site URL to https://3d-portfolio-sand-beta.vercel.app. Allow the exact /admin and /courses redirects on that domain and on http://localhost:3000. Use production environment variables on the production project only.
 
 ### First admin
 
-1. Visit /admin and choose **Set up the first admin**. This link appears only if the database and private setup key are configured and the database has no owner claim.
-2. With the default [Supabase mailer](https://supabase.com/docs/guides/auth/auth-smtp), use your Supabase team email. Register with your email and a unique password of at least 12 characters. Confirm your email. Return to /admin and sign in using the password.
-3. Scan the QR code with your authenticator app. Supply its six-digit code and the private ADMIN_BOOTSTRAP_TOKEN in the owner setup section. Select **Verify and open dashboard**. Never send the setup key or your QR code in chat.
-4. Remove ADMIN_BOOTSTRAP_TOKEN from Vercel and any local environment after setup, then redeploy. The database allows the claim only once. Future sign-ins use a password and authenticator. A member signing up on /login receives no admin rights.
+The production owner is already assigned. Sign in at /admin with the existing email and password. Public registration cannot create an administrator. No code or setup key is required.
+
+For a fresh installation, create the owner in Supabase Auth with a confirmed email and strong password. Check the user UUID in Auth. In the trusted SQL editor run `select public.drive_grant('OWNER_UUID','OWNER_UUID','owner');` after replacing both placeholders. The claim can succeed only once.
 
 The owner can grant editor access to an existing email/password account in Team. Editors cannot publish or manage roles.
 
-The server uses Supabase Auth to check user identity and MFA assurance on every private request. Reference [Supabase MFA](https://supabase.com/docs/guides/auth/auth-mfa), [RLS](https://supabase.com/docs/guides/database/postgres/row-level-security) and [Data API guidance](https://supabase.com/docs/guides/api/securing-your-api). Keep Auth rate limits enabled, especially on login and sign-up. Access the owner account only from trusted devices.
+The server uses Supabase Auth to check user identity, password authentication and database role on every private request. Reference [RLS](https://supabase.com/docs/guides/database/postgres/row-level-security) and [Data API guidance](https://supabase.com/docs/guides/api/securing-your-api). Keep Auth rate limits enabled, especially on login and sign-up. Access the owner account only from trusted devices.
 
 Before inviting other users, configure a custom SMTP sender in Supabase. Password and email-link sign-in use the same confirmed account. The UI enables social buttons based on the Supabase provider settings. Enable Google, GitHub and Facebook under Authentication → Providers. Register each app with its provider using the callback shown by Supabase, usually https://YOUR_PROJECT.supabase.co/auth/v1/callback. Store the client IDs and client secrets in Supabase. Test each in a private browser with a non-admin user. Guest access covers all pages other than member lessons and administration.
 

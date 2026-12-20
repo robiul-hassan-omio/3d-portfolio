@@ -27,31 +27,17 @@ const label = (s: string) =>
 export default function Admin() {
   const [data, set] = useState<Access | null>(null),
     [error, msg] = useState(""),
-    [qr, show] = useState(""),
-    [factor, challenge] = useState(""),
     [busy, wait] = useState(false);
   const sandbox =
     !client &&
     ["localhost", "127.0.0.1"].includes(
       typeof location === "undefined" ? "" : location.hostname,
     );
-  const [mounted, mount] = useState(false),
-    [open, allowSetup] = useState(false),
-    [joining, join] = useState(false),
-    [verified, verifiedMfa] = useState(false);
+  const [mounted, mount] = useState(false);
   useEffect(() => {
     mount(true);
-    if (!client) return;
-    fetch("/api/admin/setup", { cache: "no-store" })
-      .then((r) => r.json())
-      .then((res) => allowSetup(res.open === true))
-      .catch(() => allowSetup(false));
   }, []);
   function resetAuth() {
-    join(false);
-    challenge("");
-    show("");
-    verifiedMfa(false);
     msg("");
   }
   useEffect(() => {
@@ -91,53 +77,12 @@ export default function Admin() {
     wait(true);
     msg("");
     try {
-      if (joining) {
-        const r = await client.auth.signUp({
-          email: val("email").trim(),
-          password: val("password"),
-          options: { emailRedirectTo: location.origin + "/admin" },
-        });
-        if (r.error) throw r.error;
-        join(false);
-        msg(
-          "Confirm your email, then sign in here. You’ll need your authenticator and the private owner setup key.",
-        );
-        return;
-      }
-      if (!factor) {
-        const result = await client.auth.signInWithPassword({
-          email: val("email"),
-          password: val("password"),
-        });
-        if (result.error) throw result.error;
-        const list = await client.auth.mfa.listFactors();
-        if (list.error) throw list.error;
-        const found = list.data.totp[0];
-        if (found) challenge(found.id);
-        else {
-          const enrollment = await client.auth.mfa.enroll({
-            factorType: "totp",
-          });
-          if (enrollment.error) throw enrollment.error;
-          show(enrollment.data.totp.qr_code);
-          challenge(enrollment.data.id);
-        }
-      } else {
-        if (!verified) {
-          const r = await client.auth.mfa.challengeAndVerify({
-            factorId: factor,
-            code: val("code"),
-          });
-          if (r.error) throw r.error;
-          verifiedMfa(true);
-          show("");
-        }
-        if (val("token")) {
-          await api({ action: "bootstrap", token: val("token").trim() });
-          allowSetup(false);
-        }
-        set(await api<Access>({ action: "read" }));
-      }
+      const result = await client.auth.signInWithPassword({
+        email: val("email").trim(),
+        password: val("password"),
+      });
+      if (result.error) throw result.error;
+      set(await api<Access>({ action: "read" }));
     } catch (e) {
       msg((e as Error).message);
     } finally {
@@ -157,121 +102,29 @@ export default function Admin() {
     <main className="panel login">
       <form onSubmit={auth}>
         <a href="/">↖ OMIO / STUDIO</a>
-        <h1>
-          {joining
-            ? "Create first admin"
-            : factor
-              ? "Verify access"
-              : "Admin sign in"}
-        </h1>
+        <h1>Admin sign in</h1>
         {client ? (
           <>
-            {!factor ? (
-              <>
-                <p>
-                  {joining
-                    ? "Confirm your email, then enroll an authenticator. Only the holder of the private setup key can claim the dashboard."
-                    : "Use your admin email, password and authenticator."}
-                </p>
-                <label>
-                  Email
-                  <input
-                    type="email"
-                    autoComplete="username"
-                    required
-                    name="email"
-                  />
-                </label>
-                <label>
-                  Password
-                  <input
-                    type="password"
-                    name="password"
-                    minLength={joining ? 12 : 1}
-                    placeholder={joining ? "At least 12 characters" : undefined}
-                    autoComplete={joining ? "new-password" : "current-password"}
-                    required
-                  />
-                </label>
-              </>
-            ) : (
-              <>
-                {qr && (
-                  <>
-                    <p>Scan in your authenticator.</p>
-                    <img
-                      src={qr}
-                      alt="Authenticator enrollment QR"
-                      width="185"
-                    />
-                  </>
-                )}
-                {!verified && (
-                  <label>
-                    Six-digit authenticator code
-                    <input
-                      name="code"
-                      inputMode="numeric"
-                      pattern="[0-9]{6}"
-                      required
-                    />
-                  </label>
-                )}
-                {open && (
-                  <details open>
-                    <summary>Claim the first owner account</summary>
-                    <p>
-                      For initial setup only. Enter the private owner key saved
-                      during deployment.
-                    </p>
-                    <input
-                      aria-label="One-time bootstrap token"
-                      type="password"
-                      name="token"
-                      autoComplete="off"
-                      minLength={32}
-                      maxLength={300}
-                      placeholder="Private owner setup key"
-                    />
-                  </details>
-                )}
-              </>
-            )}
-            <Button disabled={busy}>
-              {busy
-                ? "Working…"
-                : joining
-                  ? "Create account"
-                  : factor
-                    ? "Verify and open dashboard"
-                    : "Continue"}
-            </Button>
-            {!factor && open && (
-              <button
-                className="access-link"
-                type="button"
-                disabled={busy}
-                onClick={() => {
-                  join(!joining);
-                  msg("");
-                }}
-              >
-                {joining ? "Back to sign in" : "Set up the first admin"}
-              </button>
-            )}
-            {factor && (
-              <button
-                type="button"
-                className="access-link"
-                disabled={busy}
-                onClick={() => {
-                  resetAuth();
-                  void client?.auth.signOut({ scope: "local" });
-                }}
-              >
-                Use another account
-              </button>
-            )}
+            <p>Use your admin email and password.</p>
+            <label>
+              Email
+              <input
+                type="email"
+                autoComplete="username"
+                required
+                name="email"
+              />
+            </label>
+            <label>
+              Password
+              <input
+                type="password"
+                name="password"
+                autoComplete="current-password"
+                required
+              />
+            </label>
+            <Button disabled={busy}>{busy ? "Signing in…" : "Sign in"}</Button>
             <a href="/login">Member sign in ↗</a>
           </>
         ) : (

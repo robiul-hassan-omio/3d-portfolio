@@ -6,7 +6,7 @@ An interactive portfolio for **Robiul Hassan Omio**. Rotate the original gold F-
 
 Music starts when the showroom finishes loading. If the browser pauses audio, tap, click or press a key to begin. Press M or use the sound control to mute. The site remembers your choice.
 
-[Watch the live walkthrough with music](docs/evidence/walkthrough.mp4) · [Offline gallery](docs/evidence/index.html) · [Showroom](docs/evidence/final.png) · [Driving](docs/evidence/final-park.png) · [Mobile](docs/evidence/arrival.png) · [Local editor](docs/evidence/admin.png) · [Login](docs/evidence/live-login.png) · [First owner](docs/evidence/owner-form.png)
+[Watch the live walkthrough with music](docs/evidence/walkthrough.mp4) · [Offline gallery](docs/evidence/index.html) · [Showroom](docs/evidence/final.png) · [Driving](docs/evidence/final-park.png) · [Mobile](docs/evidence/arrival.png) · [Local editor](docs/evidence/admin.png) · [Login](docs/evidence/live-login.png) · [Admin login](docs/evidence/owner-form.png)
 
 ## Start locally
 

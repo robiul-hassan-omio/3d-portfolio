@@ -2,6 +2,10 @@
 
 The local production gate passed after the chase camera, login and music changes. [Gallery](evidence/index.html) · [Performance](PERFORMANCE.md) · [Requirement ledger](TRACEABILITY.md) · [Release checklist](OWNER-TODO.md)
 
+## Admin sign-in update
+
+The owner confirmed their pending signup and requested password-only access. The account was confirmed and assigned the single owner role. Public setup is closed. This supersedes the earlier setup and TOTP instructions below.
+
 ## Milestones
 
 Each milestone passed its then-current local checks for lint, strict types, unit tests, SQL fixtures, build and Chrome. Early software rendering missed the FPS target. The [measurement history](PERFORMANCE.md) keeps those results. The final suite covers more flows than the early gates.
