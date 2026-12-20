@@ -1,0 +1,30 @@
+[
+  {
+    "url": "/",
+    "performance": 0.98,
+    "accessibility": 1,
+    "best-practices": 1,
+    "seo": 1,
+    "metrics": {
+      "first-contentful-paint": "1.2 s",
+      "largest-contentful-paint": "2.4 s",
+      "cumulative-layout-shift": "0",
+      "total-blocking-time": "50 ms",
+      "total-byte-weight": "Total size was 217 KiB"
+    }
+  },
+  {
+    "url": "/about",
+    "performance": 0.98,
+    "accessibility": 1,
+    "best-practices": 1,
+    "seo": 1,
+    "metrics": {
+      "first-contentful-paint": "1.4 s",
+      "largest-contentful-paint": "2.4 s",
+      "cumulative-layout-shift": "0",
+      "total-blocking-time": "50 ms",
+      "total-byte-weight": "Total size was 216 KiB"
+    }
+  }
+]

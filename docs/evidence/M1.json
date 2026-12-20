@@ -1,0 +1,18 @@
+{
+  "tag": "M1",
+  "initialJS": 135436,
+  "jsRequested": 497520,
+  "studio": {
+    "fps": 3,
+    "calls": 62,
+    "triangles": 46284,
+    "textures": 7,
+    "geometries": 26,
+    "dpr": 1,
+    "heapMB": 13,
+    "low": false,
+    "zone": -1,
+    "speed": 0
+  },
+  "world": {}
+}

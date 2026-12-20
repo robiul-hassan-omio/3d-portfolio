@@ -1,0 +1,4235 @@
+{
+  "asset": "F-100",
+  "version": 3,
+  "selection": {
+    "scene": "F100",
+    "mode": "single",
+    "hitTest": "closest visible mesh in parts[].interactions.hitMeshes",
+    "nodeKey": "name",
+    "targetKey": "interactions.target",
+    "groupRule": "Highlight the mesh names in hitMeshes, once per target. Empty pivots have no triangles.",
+    "clickTolerancePx": 5,
+    "clearOn": [
+      "background",
+      "Escape",
+      "repeatClick"
+    ],
+    "hoverStyle": {
+      "color": "#fff2b6",
+      "opacity": 0.12
+    },
+    "selectedStyle": {
+      "color": "#ffcf50",
+      "opacity": 0.22
+    },
+    "space": "glTF root at rest, metres, right-handed unit axis, positive right-hand angle in degrees",
+    "motion": "hinge.pivot is the origin of the rotation. Null hinge means no independent joint. Advisory joints are disabled design suggestions only. Never rotate a disabled joint.",
+    "actionCatalog": {
+      "focus": {
+        "label": "Focus",
+        "command": "frameSelection",
+        "padding": 1.55,
+        "maxZoom": 3.6
+      },
+      "toggleEngine": {
+        "label": "Engine",
+        "command": "toggleEngine",
+        "buttonId": "power",
+        "states": {
+          "OFF": "CRANKING",
+          "CRANKING": "OFF",
+          "IDLE": "OFF"
+        }
+      },
+      "toggleLights": {
+        "label": "Lights",
+        "command": "toggleHeadlights",
+        "buttonId": "lights",
+        "targets": [
+          "headlight_L",
+          "headlight_R"
+        ]
+      },
+      "toggleSpin": {
+        "label": "Spin wheels",
+        "command": "toggleClip",
+        "clip": "Wheel_Spin",
+        "buttonId": "spin",
+        "targets": [
+          "wheel_FL",
+          "wheel_RL",
+          "wheel_FR",
+          "wheel_RR"
+        ]
+      },
+      "clear": {
+        "label": "Clear selection",
+        "command": "clearSelection"
+      }
+    },
+    "targetCount": 28
+  },
+  "units": "m",
+  "axes": {
+    "up": "+Y",
+    "forward": "-X",
+    "left": "+Z",
+    "handedness": "right",
+    "blender": "-X forward, +Z up. Convert (x,y,z) to (x,z,-y)."
+  },
+  "origin": "Ground underneath midpoint of axle centres",
+  "boundingBox": {
+    "min": [
+      -2.526,
+      0.0,
+      -0.970441
+    ],
+    "max": [
+      2.491,
+      1.892,
+      0.970441
+    ],
+    "size": [
+      5.017,
+      1.892,
+      1.940882
+    ]
+  },
+  "parts": [
+    {
+      "name": "body",
+      "role": "Cab shell, curved roof and projecting windshield brow",
+      "parent": "Suspension",
+      "pivot": [
+        -0.3,
+        0.94,
+        0
+      ],
+      "movable": true,
+      "material": "Harvest Gold",
+      "triangles": 1180,
+      "interactions": {
+        "selectable": true,
+        "label": "Cab and roof",
+        "target": "body",
+        "hitMeshes": [
+          "body"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "toggleEngine",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "hood",
+      "role": "Twin-crown hood with rounded shoulders",
+      "parent": "Suspension",
+      "pivot": [
+        -1.035,
+        1.29,
+        0
+      ],
+      "movable": true,
+      "material": "Harvest Gold",
+      "triangles": 2834,
+      "interactions": {
+        "selectable": true,
+        "label": "Hood",
+        "target": "hood",
+        "hitMeshes": [
+          "hood",
+          "hood_rib",
+          "hood_badge"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "toggleEngine",
+          "clear"
+        ]
+      },
+      "hinge": {
+        "type": "revolute",
+        "pivot": [
+          -1.035,
+          1.29,
+          0
+        ],
+        "enabled": false,
+        "source": "advisory",
+        "owner": "hood"
+      },
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "limits": {
+        "min": 0,
+        "max": 48,
+        "unit": "deg",
+        "continuous": false
+      }
+    },
+    {
+      "name": "bed",
+      "role": "bed",
+      "parent": "Suspension",
+      "pivot": [
+        1.406,
+        0.779,
+        0
+      ],
+      "movable": true,
+      "material": "Harvest Gold",
+      "triangles": 92,
+      "interactions": {
+        "selectable": true,
+        "label": "Pickup bed",
+        "target": "bed",
+        "hitMeshes": [
+          "bed",
+          "bed_front",
+          "bed_side_L",
+          "apron_L",
+          "rear_apron_L",
+          "bed_side_R",
+          "apron_R",
+          "rear_apron_R",
+          "bed_rail_L",
+          "wheel_liner_L",
+          "bed_rail_R",
+          "wheel_liner_R"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "bed_front",
+      "role": "bed front",
+      "parent": "Suspension",
+      "pivot": [
+        0.444,
+        0.968,
+        0
+      ],
+      "movable": true,
+      "material": "Harvest Gold",
+      "triangles": 92,
+      "interactions": {
+        "selectable": true,
+        "label": "Pickup bed",
+        "target": "bed",
+        "hitMeshes": [
+          "bed",
+          "bed_front",
+          "bed_side_L",
+          "apron_L",
+          "rear_apron_L",
+          "bed_side_R",
+          "apron_R",
+          "rear_apron_R",
+          "bed_rail_L",
+          "wheel_liner_L",
+          "bed_rail_R",
+          "wheel_liner_R"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "tailgate",
+      "role": "tailgate",
+      "parent": "Suspension",
+      "pivot": [
+        2.402,
+        0.71,
+        0
+      ],
+      "movable": true,
+      "material": "Harvest Gold",
+      "triangles": 92,
+      "interactions": {
+        "selectable": true,
+        "label": "Tailgate",
+        "target": "tailgate",
+        "hitMeshes": [
+          "tailgate"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": {
+        "type": "revolute",
+        "pivot": [
+          2.402,
+          0.279,
+          0
+        ],
+        "enabled": false,
+        "source": "advisory",
+        "owner": "tailgate"
+      },
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "limits": {
+        "min": 0,
+        "max": 90,
+        "unit": "deg",
+        "continuous": false
+      }
+    },
+    {
+      "name": "frame",
+      "role": "frame",
+      "parent": "Suspension",
+      "pivot": [
+        0,
+        0.327,
+        0
+      ],
+      "movable": true,
+      "material": "Recess",
+      "triangles": 92,
+      "interactions": {
+        "selectable": true,
+        "label": "Chassis",
+        "target": "frame",
+        "hitMeshes": [
+          "frame"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "bed_side_L",
+      "role": "bed side L",
+      "parent": "Suspension",
+      "pivot": [
+        1.396,
+        0.935,
+        0.686
+      ],
+      "movable": true,
+      "material": "Harvest Gold",
+      "triangles": 92,
+      "interactions": {
+        "selectable": true,
+        "label": "Pickup bed",
+        "target": "bed",
+        "hitMeshes": [
+          "bed",
+          "bed_front",
+          "bed_side_L",
+          "apron_L",
+          "rear_apron_L",
+          "bed_side_R",
+          "apron_R",
+          "rear_apron_R",
+          "bed_rail_L",
+          "wheel_liner_L",
+          "bed_rail_R",
+          "wheel_liner_R"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "apron_L",
+      "role": "apron L",
+      "parent": "Suspension",
+      "pivot": [
+        0.663,
+        0.516,
+        0.609
+      ],
+      "movable": true,
+      "material": "Harvest Gold",
+      "triangles": 92,
+      "interactions": {
+        "selectable": true,
+        "label": "Pickup bed",
+        "target": "bed",
+        "hitMeshes": [
+          "bed",
+          "bed_front",
+          "bed_side_L",
+          "apron_L",
+          "rear_apron_L",
+          "bed_side_R",
+          "apron_R",
+          "rear_apron_R",
+          "bed_rail_L",
+          "wheel_liner_L",
+          "bed_rail_R",
+          "wheel_liner_R"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "rear_apron_L",
+      "role": "rear apron L",
+      "parent": "Suspension",
+      "pivot": [
+        2.218,
+        0.516,
+        0.609
+      ],
+      "movable": true,
+      "material": "Harvest Gold",
+      "triangles": 92,
+      "interactions": {
+        "selectable": true,
+        "label": "Pickup bed",
+        "target": "bed",
+        "hitMeshes": [
+          "bed",
+          "bed_front",
+          "bed_side_L",
+          "apron_L",
+          "rear_apron_L",
+          "bed_side_R",
+          "apron_R",
+          "rear_apron_R",
+          "bed_rail_L",
+          "wheel_liner_L",
+          "bed_rail_R",
+          "wheel_liner_R"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "running_board_L",
+      "role": "running board L",
+      "parent": "Suspension",
+      "pivot": [
+        -0.015,
+        0.238,
+        0.703
+      ],
+      "movable": true,
+      "material": "Harvest Gold",
+      "triangles": 92,
+      "interactions": {
+        "selectable": true,
+        "label": "Left running board",
+        "target": "running_board_L",
+        "hitMeshes": [
+          "running_board_L",
+          "sill_trim_L"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "wheel_FL",
+      "role": "Wheel pivot",
+      "movable": true,
+      "pivot": [
+        -1.49,
+        0.354,
+        0.747
+      ],
+      "parent": "ANCHOR_origin_ground",
+      "interactions": {
+        "selectable": true,
+        "label": "Front left wheel",
+        "target": "wheel_FL",
+        "hitMeshes": [
+          "tire_FL",
+          "hubcap_FL"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "toggleSpin",
+          "clear"
+        ]
+      },
+      "hinge": {
+        "type": "axle",
+        "pivot": [
+          -1.49,
+          0.354,
+          0.747
+        ],
+        "owner": "wheel_FL",
+        "enabled": true,
+        "source": "Wheel_Spin"
+      },
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "limits": {
+        "min": null,
+        "max": null,
+        "unit": "deg",
+        "continuous": true
+      }
+    },
+    {
+      "name": "tire_FL",
+      "role": "tire FL",
+      "parent": "wheel_FL",
+      "pivot": [
+        -1.49,
+        0.354,
+        0.747
+      ],
+      "movable": true,
+      "material": "Rubber",
+      "triangles": 640,
+      "interactions": {
+        "selectable": true,
+        "label": "Front left wheel",
+        "target": "wheel_FL",
+        "hitMeshes": [
+          "tire_FL",
+          "hubcap_FL"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "toggleSpin",
+          "clear"
+        ]
+      },
+      "hinge": {
+        "type": "axle",
+        "pivot": [
+          -1.49,
+          0.354,
+          0.747
+        ],
+        "owner": "wheel_FL",
+        "enabled": true,
+        "source": "Wheel_Spin"
+      },
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "limits": {
+        "min": null,
+        "max": null,
+        "unit": "deg",
+        "continuous": true
+      }
+    },
+    {
+      "name": "fender_FL",
+      "role": "fender FL",
+      "parent": "Suspension",
+      "pivot": [
+        -1.49,
+        0.61,
+        0.72
+      ],
+      "movable": true,
+      "material": "Harvest Gold",
+      "triangles": 866,
+      "interactions": {
+        "selectable": true,
+        "label": "Front left fender",
+        "target": "fender_FL",
+        "hitMeshes": [
+          "fender_FL"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "wheel_RL",
+      "role": "Wheel pivot",
+      "movable": true,
+      "pivot": [
+        1.49,
+        0.354,
+        0.747
+      ],
+      "parent": "ANCHOR_origin_ground",
+      "interactions": {
+        "selectable": true,
+        "label": "Rear left wheel",
+        "target": "wheel_RL",
+        "hitMeshes": [
+          "tire_RL",
+          "hubcap_RL"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "toggleSpin",
+          "clear"
+        ]
+      },
+      "hinge": {
+        "type": "axle",
+        "pivot": [
+          1.49,
+          0.354,
+          0.747
+        ],
+        "owner": "wheel_RL",
+        "enabled": true,
+        "source": "Wheel_Spin"
+      },
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "limits": {
+        "min": null,
+        "max": null,
+        "unit": "deg",
+        "continuous": true
+      }
+    },
+    {
+      "name": "tire_RL",
+      "role": "tire RL",
+      "parent": "wheel_RL",
+      "pivot": [
+        1.49,
+        0.354,
+        0.747
+      ],
+      "movable": true,
+      "material": "Rubber",
+      "triangles": 640,
+      "interactions": {
+        "selectable": true,
+        "label": "Rear left wheel",
+        "target": "wheel_RL",
+        "hitMeshes": [
+          "tire_RL",
+          "hubcap_RL"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "toggleSpin",
+          "clear"
+        ]
+      },
+      "hinge": {
+        "type": "axle",
+        "pivot": [
+          1.49,
+          0.354,
+          0.747
+        ],
+        "owner": "wheel_RL",
+        "enabled": true,
+        "source": "Wheel_Spin"
+      },
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "limits": {
+        "min": null,
+        "max": null,
+        "unit": "deg",
+        "continuous": true
+      }
+    },
+    {
+      "name": "fender_RL",
+      "role": "fender RL",
+      "parent": "Suspension",
+      "pivot": [
+        1.49,
+        0.61,
+        0.72
+      ],
+      "movable": true,
+      "material": "Harvest Gold",
+      "triangles": 1098,
+      "interactions": {
+        "selectable": true,
+        "label": "Rear left fender",
+        "target": "fender_RL",
+        "hitMeshes": [
+          "fender_RL"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "bed_side_R",
+      "role": "bed side R",
+      "parent": "Suspension",
+      "pivot": [
+        1.396,
+        0.935,
+        -0.686
+      ],
+      "movable": true,
+      "material": "Harvest Gold",
+      "triangles": 92,
+      "interactions": {
+        "selectable": true,
+        "label": "Pickup bed",
+        "target": "bed",
+        "hitMeshes": [
+          "bed",
+          "bed_front",
+          "bed_side_L",
+          "apron_L",
+          "rear_apron_L",
+          "bed_side_R",
+          "apron_R",
+          "rear_apron_R",
+          "bed_rail_L",
+          "wheel_liner_L",
+          "bed_rail_R",
+          "wheel_liner_R"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "apron_R",
+      "role": "apron R",
+      "parent": "Suspension",
+      "pivot": [
+        0.663,
+        0.516,
+        -0.609
+      ],
+      "movable": true,
+      "material": "Harvest Gold",
+      "triangles": 92,
+      "interactions": {
+        "selectable": true,
+        "label": "Pickup bed",
+        "target": "bed",
+        "hitMeshes": [
+          "bed",
+          "bed_front",
+          "bed_side_L",
+          "apron_L",
+          "rear_apron_L",
+          "bed_side_R",
+          "apron_R",
+          "rear_apron_R",
+          "bed_rail_L",
+          "wheel_liner_L",
+          "bed_rail_R",
+          "wheel_liner_R"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "rear_apron_R",
+      "role": "rear apron R",
+      "parent": "Suspension",
+      "pivot": [
+        2.218,
+        0.516,
+        -0.609
+      ],
+      "movable": true,
+      "material": "Harvest Gold",
+      "triangles": 92,
+      "interactions": {
+        "selectable": true,
+        "label": "Pickup bed",
+        "target": "bed",
+        "hitMeshes": [
+          "bed",
+          "bed_front",
+          "bed_side_L",
+          "apron_L",
+          "rear_apron_L",
+          "bed_side_R",
+          "apron_R",
+          "rear_apron_R",
+          "bed_rail_L",
+          "wheel_liner_L",
+          "bed_rail_R",
+          "wheel_liner_R"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "running_board_R",
+      "role": "running board R",
+      "parent": "Suspension",
+      "pivot": [
+        -0.015,
+        0.238,
+        -0.703
+      ],
+      "movable": true,
+      "material": "Harvest Gold",
+      "triangles": 92,
+      "interactions": {
+        "selectable": true,
+        "label": "Right running board",
+        "target": "running_board_R",
+        "hitMeshes": [
+          "running_board_R",
+          "sill_trim_R"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "wheel_FR",
+      "role": "Wheel pivot",
+      "movable": true,
+      "pivot": [
+        -1.49,
+        0.354,
+        -0.747
+      ],
+      "parent": "ANCHOR_origin_ground",
+      "interactions": {
+        "selectable": true,
+        "label": "Front right wheel",
+        "target": "wheel_FR",
+        "hitMeshes": [
+          "tire_FR",
+          "hubcap_FR"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "toggleSpin",
+          "clear"
+        ]
+      },
+      "hinge": {
+        "type": "axle",
+        "pivot": [
+          -1.49,
+          0.354,
+          -0.747
+        ],
+        "owner": "wheel_FR",
+        "enabled": true,
+        "source": "Wheel_Spin"
+      },
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "limits": {
+        "min": null,
+        "max": null,
+        "unit": "deg",
+        "continuous": true
+      }
+    },
+    {
+      "name": "tire_FR",
+      "role": "tire FR",
+      "parent": "wheel_FR",
+      "pivot": [
+        -1.49,
+        0.354,
+        -0.747
+      ],
+      "movable": true,
+      "material": "Rubber",
+      "triangles": 640,
+      "interactions": {
+        "selectable": true,
+        "label": "Front right wheel",
+        "target": "wheel_FR",
+        "hitMeshes": [
+          "tire_FR",
+          "hubcap_FR"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "toggleSpin",
+          "clear"
+        ]
+      },
+      "hinge": {
+        "type": "axle",
+        "pivot": [
+          -1.49,
+          0.354,
+          -0.747
+        ],
+        "owner": "wheel_FR",
+        "enabled": true,
+        "source": "Wheel_Spin"
+      },
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "limits": {
+        "min": null,
+        "max": null,
+        "unit": "deg",
+        "continuous": true
+      }
+    },
+    {
+      "name": "fender_FR",
+      "role": "fender FR",
+      "parent": "Suspension",
+      "pivot": [
+        -1.49,
+        0.61,
+        -0.72
+      ],
+      "movable": true,
+      "material": "Harvest Gold",
+      "triangles": 866,
+      "interactions": {
+        "selectable": true,
+        "label": "Front right fender",
+        "target": "fender_FR",
+        "hitMeshes": [
+          "fender_FR"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "wheel_RR",
+      "role": "Wheel pivot",
+      "movable": true,
+      "pivot": [
+        1.49,
+        0.354,
+        -0.747
+      ],
+      "parent": "ANCHOR_origin_ground",
+      "interactions": {
+        "selectable": true,
+        "label": "Rear right wheel",
+        "target": "wheel_RR",
+        "hitMeshes": [
+          "tire_RR",
+          "hubcap_RR"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "toggleSpin",
+          "clear"
+        ]
+      },
+      "hinge": {
+        "type": "axle",
+        "pivot": [
+          1.49,
+          0.354,
+          -0.747
+        ],
+        "owner": "wheel_RR",
+        "enabled": true,
+        "source": "Wheel_Spin"
+      },
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "limits": {
+        "min": null,
+        "max": null,
+        "unit": "deg",
+        "continuous": true
+      }
+    },
+    {
+      "name": "tire_RR",
+      "role": "tire RR",
+      "parent": "wheel_RR",
+      "pivot": [
+        1.49,
+        0.354,
+        -0.747
+      ],
+      "movable": true,
+      "material": "Rubber",
+      "triangles": 640,
+      "interactions": {
+        "selectable": true,
+        "label": "Rear right wheel",
+        "target": "wheel_RR",
+        "hitMeshes": [
+          "tire_RR",
+          "hubcap_RR"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "toggleSpin",
+          "clear"
+        ]
+      },
+      "hinge": {
+        "type": "axle",
+        "pivot": [
+          1.49,
+          0.354,
+          -0.747
+        ],
+        "owner": "wheel_RR",
+        "enabled": true,
+        "source": "Wheel_Spin"
+      },
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "limits": {
+        "min": null,
+        "max": null,
+        "unit": "deg",
+        "continuous": true
+      }
+    },
+    {
+      "name": "fender_RR",
+      "role": "fender RR",
+      "parent": "Suspension",
+      "pivot": [
+        1.49,
+        0.61,
+        -0.72
+      ],
+      "movable": true,
+      "material": "Harvest Gold",
+      "triangles": 1098,
+      "interactions": {
+        "selectable": true,
+        "label": "Rear right fender",
+        "target": "fender_RR",
+        "hitMeshes": [
+          "fender_RR"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "nose",
+      "role": "nose",
+      "parent": "Suspension",
+      "pivot": [
+        -2.3,
+        0.615,
+        0
+      ],
+      "movable": true,
+      "material": "Harvest Gold",
+      "triangles": 556,
+      "interactions": {
+        "selectable": true,
+        "label": "Front panel",
+        "target": "nose",
+        "hitMeshes": [
+          "nose"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "grille_surround",
+      "role": "grille surround",
+      "parent": "Suspension",
+      "pivot": [
+        -2.43,
+        0.634,
+        0
+      ],
+      "movable": true,
+      "material": "Harvest Gold",
+      "triangles": 288,
+      "interactions": {
+        "selectable": true,
+        "label": "Grille",
+        "target": "grille",
+        "hitMeshes": [
+          "grille_surround",
+          "grille",
+          "grille_bezel",
+          "grille_bar",
+          "grille_slot_L",
+          "grille_inlay_L",
+          "grille_slot_R",
+          "grille_inlay_R"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "grille",
+      "role": "grille",
+      "parent": "Suspension",
+      "pivot": [
+        -2.43,
+        0.634,
+        0
+      ],
+      "movable": true,
+      "material": "Recess",
+      "triangles": 140,
+      "interactions": {
+        "selectable": true,
+        "label": "Grille",
+        "target": "grille",
+        "hitMeshes": [
+          "grille_surround",
+          "grille",
+          "grille_bezel",
+          "grille_bar",
+          "grille_slot_L",
+          "grille_inlay_L",
+          "grille_slot_R",
+          "grille_inlay_R"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "grille_bezel",
+      "role": "grille bezel",
+      "parent": "Suspension",
+      "pivot": [
+        -2.43,
+        0.634,
+        0
+      ],
+      "movable": true,
+      "material": "Polished nickel",
+      "triangles": 192,
+      "interactions": {
+        "selectable": true,
+        "label": "Grille",
+        "target": "grille",
+        "hitMeshes": [
+          "grille_surround",
+          "grille",
+          "grille_bezel",
+          "grille_bar",
+          "grille_slot_L",
+          "grille_inlay_L",
+          "grille_slot_R",
+          "grille_inlay_R"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "grille_bar",
+      "role": "grille bar",
+      "parent": "Suspension",
+      "pivot": [
+        -2.43,
+        0.634,
+        0
+      ],
+      "movable": true,
+      "material": "Polished nickel",
+      "triangles": 140,
+      "interactions": {
+        "selectable": true,
+        "label": "Grille",
+        "target": "grille",
+        "hitMeshes": [
+          "grille_surround",
+          "grille",
+          "grille_bezel",
+          "grille_bar",
+          "grille_slot_L",
+          "grille_inlay_L",
+          "grille_slot_R",
+          "grille_inlay_R"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "grille_slot_L",
+      "role": "grille slot L",
+      "parent": "Suspension",
+      "pivot": [
+        -2.473,
+        0.635,
+        0.235
+      ],
+      "movable": true,
+      "material": "Recess",
+      "triangles": 92,
+      "interactions": {
+        "selectable": true,
+        "label": "Grille",
+        "target": "grille",
+        "hitMeshes": [
+          "grille_surround",
+          "grille",
+          "grille_bezel",
+          "grille_bar",
+          "grille_slot_L",
+          "grille_inlay_L",
+          "grille_slot_R",
+          "grille_inlay_R"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "grille_inlay_L",
+      "role": "grille inlay L",
+      "parent": "Suspension",
+      "pivot": [
+        -2.479,
+        0.634,
+        0.235
+      ],
+      "movable": true,
+      "material": "Polished nickel",
+      "triangles": 60,
+      "interactions": {
+        "selectable": true,
+        "label": "Grille",
+        "target": "grille",
+        "hitMeshes": [
+          "grille_surround",
+          "grille",
+          "grille_bezel",
+          "grille_bar",
+          "grille_slot_L",
+          "grille_inlay_L",
+          "grille_slot_R",
+          "grille_inlay_R"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "headlight_rim_L",
+      "role": "headlight rim L",
+      "parent": "Suspension",
+      "pivot": [
+        -2.447,
+        0.626,
+        0.548
+      ],
+      "movable": true,
+      "material": "Polished nickel",
+      "triangles": 336,
+      "interactions": {
+        "selectable": true,
+        "label": "Left headlight",
+        "target": "headlight_L",
+        "hitMeshes": [
+          "headlight_rim_L",
+          "headlight_L"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "toggleLights",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "headlight_L",
+      "role": "headlight L",
+      "parent": "Suspension",
+      "pivot": [
+        -2.447,
+        0.626,
+        0.548
+      ],
+      "movable": true,
+      "material": "Sealed beam",
+      "triangles": 236,
+      "interactions": {
+        "selectable": true,
+        "label": "Left headlight",
+        "target": "headlight_L",
+        "hitMeshes": [
+          "headlight_rim_L",
+          "headlight_L"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "toggleLights",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "bumper_iron_L",
+      "role": "bumper iron L",
+      "parent": "Suspension",
+      "pivot": [
+        -2.425,
+        0.328,
+        0.395
+      ],
+      "movable": true,
+      "material": "Recess",
+      "triangles": 60,
+      "interactions": {
+        "selectable": true,
+        "label": "Front bumper",
+        "target": "front_bumper",
+        "hitMeshes": [
+          "bumper_iron_L",
+          "bumper_iron_R",
+          "front_bumper"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "grille_slot_R",
+      "role": "grille slot R",
+      "parent": "Suspension",
+      "pivot": [
+        -2.473,
+        0.635,
+        -0.235
+      ],
+      "movable": true,
+      "material": "Recess",
+      "triangles": 92,
+      "interactions": {
+        "selectable": true,
+        "label": "Grille",
+        "target": "grille",
+        "hitMeshes": [
+          "grille_surround",
+          "grille",
+          "grille_bezel",
+          "grille_bar",
+          "grille_slot_L",
+          "grille_inlay_L",
+          "grille_slot_R",
+          "grille_inlay_R"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "grille_inlay_R",
+      "role": "grille inlay R",
+      "parent": "Suspension",
+      "pivot": [
+        -2.479,
+        0.634,
+        -0.235
+      ],
+      "movable": true,
+      "material": "Polished nickel",
+      "triangles": 60,
+      "interactions": {
+        "selectable": true,
+        "label": "Grille",
+        "target": "grille",
+        "hitMeshes": [
+          "grille_surround",
+          "grille",
+          "grille_bezel",
+          "grille_bar",
+          "grille_slot_L",
+          "grille_inlay_L",
+          "grille_slot_R",
+          "grille_inlay_R"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "headlight_rim_R",
+      "role": "headlight rim R",
+      "parent": "Suspension",
+      "pivot": [
+        -2.447,
+        0.626,
+        -0.548
+      ],
+      "movable": true,
+      "material": "Polished nickel",
+      "triangles": 336,
+      "interactions": {
+        "selectable": true,
+        "label": "Right headlight",
+        "target": "headlight_R",
+        "hitMeshes": [
+          "headlight_rim_R",
+          "headlight_R"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "toggleLights",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "headlight_R",
+      "role": "headlight R",
+      "parent": "Suspension",
+      "pivot": [
+        -2.447,
+        0.626,
+        -0.548
+      ],
+      "movable": true,
+      "material": "Sealed beam",
+      "triangles": 236,
+      "interactions": {
+        "selectable": true,
+        "label": "Right headlight",
+        "target": "headlight_R",
+        "hitMeshes": [
+          "headlight_rim_R",
+          "headlight_R"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "toggleLights",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "bumper_iron_R",
+      "role": "bumper iron R",
+      "parent": "Suspension",
+      "pivot": [
+        -2.425,
+        0.328,
+        -0.395
+      ],
+      "movable": true,
+      "material": "Recess",
+      "triangles": 60,
+      "interactions": {
+        "selectable": true,
+        "label": "Front bumper",
+        "target": "front_bumper",
+        "hitMeshes": [
+          "bumper_iron_L",
+          "bumper_iron_R",
+          "front_bumper"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "front_bumper",
+      "role": "front bumper",
+      "parent": "Suspension",
+      "pivot": [
+        -2.503,
+        0.324,
+        0
+      ],
+      "movable": true,
+      "material": "Polished nickel",
+      "triangles": 212,
+      "interactions": {
+        "selectable": true,
+        "label": "Front bumper",
+        "target": "front_bumper",
+        "hitMeshes": [
+          "bumper_iron_L",
+          "bumper_iron_R",
+          "front_bumper"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "rear_bumper",
+      "role": "rear bumper",
+      "parent": "Suspension",
+      "pivot": [
+        2.468,
+        0.277,
+        0
+      ],
+      "movable": true,
+      "material": "Polished nickel",
+      "triangles": 212,
+      "interactions": {
+        "selectable": true,
+        "label": "Rear bumper",
+        "target": "rear_bumper",
+        "hitMeshes": [
+          "rear_bumper",
+          "rear_iron_L",
+          "rear_iron_R"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "hood_rib",
+      "role": "Hood crest foot",
+      "parent": "Suspension",
+      "pivot": [
+        -2.346,
+        1.19,
+        0
+      ],
+      "movable": true,
+      "material": "Harvest Gold",
+      "triangles": 92,
+      "interactions": {
+        "selectable": true,
+        "label": "Hood",
+        "target": "hood",
+        "hitMeshes": [
+          "hood",
+          "hood_rib",
+          "hood_badge"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "toggleEngine",
+          "clear"
+        ]
+      },
+      "hinge": {
+        "type": "revolute",
+        "pivot": [
+          -1.035,
+          1.29,
+          0
+        ],
+        "enabled": false,
+        "source": "advisory",
+        "owner": "hood"
+      },
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "limits": {
+        "min": 0,
+        "max": 48,
+        "unit": "deg",
+        "continuous": false
+      }
+    },
+    {
+      "name": "hood_badge",
+      "role": "Small chrome crest",
+      "parent": "Suspension",
+      "pivot": [
+        -2.37,
+        1.19,
+        0
+      ],
+      "movable": true,
+      "material": "Polished nickel",
+      "triangles": 116,
+      "interactions": {
+        "selectable": true,
+        "label": "Hood",
+        "target": "hood",
+        "hitMeshes": [
+          "hood",
+          "hood_rib",
+          "hood_badge"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "toggleEngine",
+          "clear"
+        ]
+      },
+      "hinge": {
+        "type": "revolute",
+        "pivot": [
+          -1.035,
+          1.29,
+          0
+        ],
+        "enabled": false,
+        "source": "advisory",
+        "owner": "hood"
+      },
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "limits": {
+        "min": 0,
+        "max": 48,
+        "unit": "deg",
+        "continuous": false
+      }
+    },
+    {
+      "name": "windshield_trim",
+      "role": "windshield trim",
+      "parent": "Suspension",
+      "pivot": [
+        -0.916,
+        1.533,
+        -0.0
+      ],
+      "movable": true,
+      "material": "Polished nickel",
+      "triangles": 792,
+      "interactions": {
+        "selectable": true,
+        "label": "Windshield",
+        "target": "windshield",
+        "hitMeshes": [
+          "windshield_trim",
+          "windshield"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "windshield",
+      "role": "windshield",
+      "parent": "Suspension",
+      "pivot": [
+        -0.916,
+        1.533,
+        -0.0
+      ],
+      "movable": true,
+      "material": "Midnight glass",
+      "triangles": 260,
+      "interactions": {
+        "selectable": true,
+        "label": "Windshield",
+        "target": "windshield",
+        "hitMeshes": [
+          "windshield_trim",
+          "windshield"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "backlight_trim",
+      "role": "backlight trim",
+      "parent": "Suspension",
+      "pivot": [
+        0.345,
+        1.536,
+        0
+      ],
+      "movable": true,
+      "material": "Polished nickel",
+      "triangles": 288,
+      "interactions": {
+        "selectable": true,
+        "label": "Rear window",
+        "target": "backlight",
+        "hitMeshes": [
+          "backlight_trim",
+          "backlight"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "backlight",
+      "role": "backlight",
+      "parent": "Suspension",
+      "pivot": [
+        0.345,
+        1.536,
+        0
+      ],
+      "movable": true,
+      "material": "Midnight glass",
+      "triangles": 92,
+      "interactions": {
+        "selectable": true,
+        "label": "Rear window",
+        "target": "backlight",
+        "hitMeshes": [
+          "backlight_trim",
+          "backlight"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "door_L",
+      "role": "door L",
+      "parent": "Suspension",
+      "pivot": [
+        -0.86,
+        0.82,
+        0.737
+      ],
+      "movable": true,
+      "material": "Harvest Gold",
+      "triangles": 188,
+      "interactions": {
+        "selectable": true,
+        "label": "Left door",
+        "target": "door_L",
+        "hitMeshes": [
+          "door_L",
+          "window_L_trim",
+          "window_L",
+          "vent_divider_L",
+          "door_handle_L"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": {
+        "type": "revolute",
+        "pivot": [
+          -0.86,
+          0.82,
+          0.737
+        ],
+        "enabled": false,
+        "source": "advisory",
+        "owner": "door_L"
+      },
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "limits": {
+        "min": 0,
+        "max": 62,
+        "unit": "deg",
+        "continuous": false
+      }
+    },
+    {
+      "name": "window_L_trim",
+      "role": "window L trim",
+      "parent": "Suspension",
+      "pivot": [
+        -0.235,
+        1.532,
+        0.703
+      ],
+      "movable": true,
+      "material": "Polished nickel",
+      "triangles": 288,
+      "interactions": {
+        "selectable": true,
+        "label": "Left door",
+        "target": "door_L",
+        "hitMeshes": [
+          "door_L",
+          "window_L_trim",
+          "window_L",
+          "vent_divider_L",
+          "door_handle_L"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": {
+        "type": "revolute",
+        "pivot": [
+          -0.86,
+          0.82,
+          0.737
+        ],
+        "enabled": false,
+        "source": "advisory",
+        "owner": "door_L"
+      },
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "limits": {
+        "min": 0,
+        "max": 62,
+        "unit": "deg",
+        "continuous": false
+      }
+    },
+    {
+      "name": "window_L",
+      "role": "window L",
+      "parent": "Suspension",
+      "pivot": [
+        -0.235,
+        1.532,
+        0.703
+      ],
+      "movable": true,
+      "material": "Midnight glass",
+      "triangles": 92,
+      "interactions": {
+        "selectable": true,
+        "label": "Left door",
+        "target": "door_L",
+        "hitMeshes": [
+          "door_L",
+          "window_L_trim",
+          "window_L",
+          "vent_divider_L",
+          "door_handle_L"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": {
+        "type": "revolute",
+        "pivot": [
+          -0.86,
+          0.82,
+          0.737
+        ],
+        "enabled": false,
+        "source": "advisory",
+        "owner": "door_L"
+      },
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "limits": {
+        "min": 0,
+        "max": 62,
+        "unit": "deg",
+        "continuous": false
+      }
+    },
+    {
+      "name": "vent_divider_L",
+      "role": "vent divider L",
+      "parent": "Suspension",
+      "pivot": [
+        -0.389,
+        1.532,
+        0.703
+      ],
+      "movable": true,
+      "material": "Polished nickel",
+      "triangles": 44,
+      "interactions": {
+        "selectable": true,
+        "label": "Left door",
+        "target": "door_L",
+        "hitMeshes": [
+          "door_L",
+          "window_L_trim",
+          "window_L",
+          "vent_divider_L",
+          "door_handle_L"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": {
+        "type": "revolute",
+        "pivot": [
+          -0.86,
+          0.82,
+          0.737
+        ],
+        "enabled": false,
+        "source": "advisory",
+        "owner": "door_L"
+      },
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "limits": {
+        "min": 0,
+        "max": 62,
+        "unit": "deg",
+        "continuous": false
+      }
+    },
+    {
+      "name": "door_handle_L",
+      "role": "door handle L",
+      "parent": "Suspension",
+      "pivot": [
+        0.014,
+        1.113,
+        0.753
+      ],
+      "movable": true,
+      "material": "Polished nickel",
+      "triangles": 92,
+      "interactions": {
+        "selectable": true,
+        "label": "Left door",
+        "target": "door_L",
+        "hitMeshes": [
+          "door_L",
+          "window_L_trim",
+          "window_L",
+          "vent_divider_L",
+          "door_handle_L"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": {
+        "type": "revolute",
+        "pivot": [
+          -0.86,
+          0.82,
+          0.737
+        ],
+        "enabled": false,
+        "source": "advisory",
+        "owner": "door_L"
+      },
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "limits": {
+        "min": 0,
+        "max": 62,
+        "unit": "deg",
+        "continuous": false
+      }
+    },
+    {
+      "name": "sill_trim_L",
+      "role": "sill trim L",
+      "parent": "Suspension",
+      "pivot": [
+        -0.015,
+        0.236,
+        0.904
+      ],
+      "movable": true,
+      "material": "Polished nickel",
+      "triangles": 60,
+      "interactions": {
+        "selectable": true,
+        "label": "Left running board",
+        "target": "running_board_L",
+        "hitMeshes": [
+          "running_board_L",
+          "sill_trim_L"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "bed_rail_L",
+      "role": "bed rail L",
+      "parent": "Suspension",
+      "pivot": [
+        1.423,
+        1.146,
+        0.691
+      ],
+      "movable": true,
+      "material": "Polished nickel",
+      "triangles": 60,
+      "interactions": {
+        "selectable": true,
+        "label": "Pickup bed",
+        "target": "bed",
+        "hitMeshes": [
+          "bed",
+          "bed_front",
+          "bed_side_L",
+          "apron_L",
+          "rear_apron_L",
+          "bed_side_R",
+          "apron_R",
+          "rear_apron_R",
+          "bed_rail_L",
+          "wheel_liner_L",
+          "bed_rail_R",
+          "wheel_liner_R"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "tail_lamp_rim_L",
+      "role": "tail lamp rim L",
+      "parent": "Suspension",
+      "pivot": [
+        2.44,
+        0.546,
+        0.604
+      ],
+      "movable": true,
+      "material": "Polished nickel",
+      "triangles": 92,
+      "interactions": {
+        "selectable": true,
+        "label": "Left taillight",
+        "target": "taillight_L",
+        "hitMeshes": [
+          "tail_lamp_rim_L",
+          "taillight_L"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "taillight_L",
+      "role": "taillight L",
+      "parent": "Suspension",
+      "pivot": [
+        2.459,
+        0.546,
+        0.604
+      ],
+      "movable": true,
+      "material": "Ruby",
+      "triangles": 92,
+      "interactions": {
+        "selectable": true,
+        "label": "Left taillight",
+        "target": "taillight_L",
+        "hitMeshes": [
+          "tail_lamp_rim_L",
+          "taillight_L"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "hubcap_FL",
+      "role": "hubcap FL",
+      "parent": "wheel_FL",
+      "pivot": [
+        -1.49,
+        0.354,
+        0.747
+      ],
+      "movable": true,
+      "material": "Polished nickel",
+      "triangles": 1020,
+      "interactions": {
+        "selectable": true,
+        "label": "Front left wheel",
+        "target": "wheel_FL",
+        "hitMeshes": [
+          "tire_FL",
+          "hubcap_FL"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "toggleSpin",
+          "clear"
+        ]
+      },
+      "hinge": {
+        "type": "axle",
+        "pivot": [
+          -1.49,
+          0.354,
+          0.747
+        ],
+        "owner": "wheel_FL",
+        "enabled": true,
+        "source": "Wheel_Spin"
+      },
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "limits": {
+        "min": null,
+        "max": null,
+        "unit": "deg",
+        "continuous": true
+      }
+    },
+    {
+      "name": "hubcap_RL",
+      "role": "hubcap RL",
+      "parent": "wheel_RL",
+      "pivot": [
+        1.49,
+        0.354,
+        0.747
+      ],
+      "movable": true,
+      "material": "Polished nickel",
+      "triangles": 1020,
+      "interactions": {
+        "selectable": true,
+        "label": "Rear left wheel",
+        "target": "wheel_RL",
+        "hitMeshes": [
+          "tire_RL",
+          "hubcap_RL"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "toggleSpin",
+          "clear"
+        ]
+      },
+      "hinge": {
+        "type": "axle",
+        "pivot": [
+          1.49,
+          0.354,
+          0.747
+        ],
+        "owner": "wheel_RL",
+        "enabled": true,
+        "source": "Wheel_Spin"
+      },
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "limits": {
+        "min": null,
+        "max": null,
+        "unit": "deg",
+        "continuous": true
+      }
+    },
+    {
+      "name": "wheel_liner_L",
+      "role": "wheel liner L",
+      "parent": "Suspension",
+      "pivot": [
+        1.49,
+        0.48,
+        0.505
+      ],
+      "movable": true,
+      "material": "Recess",
+      "triangles": 60,
+      "interactions": {
+        "selectable": true,
+        "label": "Pickup bed",
+        "target": "bed",
+        "hitMeshes": [
+          "bed",
+          "bed_front",
+          "bed_side_L",
+          "apron_L",
+          "rear_apron_L",
+          "bed_side_R",
+          "apron_R",
+          "rear_apron_R",
+          "bed_rail_L",
+          "wheel_liner_L",
+          "bed_rail_R",
+          "wheel_liner_R"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "rear_iron_L",
+      "role": "rear iron L",
+      "parent": "Suspension",
+      "pivot": [
+        2.406,
+        0.268,
+        0.406
+      ],
+      "movable": true,
+      "material": "Recess",
+      "triangles": 60,
+      "interactions": {
+        "selectable": true,
+        "label": "Rear bumper",
+        "target": "rear_bumper",
+        "hitMeshes": [
+          "rear_bumper",
+          "rear_iron_L",
+          "rear_iron_R"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "door_R",
+      "role": "door R",
+      "parent": "Suspension",
+      "pivot": [
+        -0.86,
+        0.82,
+        -0.737
+      ],
+      "movable": true,
+      "material": "Harvest Gold",
+      "triangles": 188,
+      "interactions": {
+        "selectable": true,
+        "label": "Right door",
+        "target": "door_R",
+        "hitMeshes": [
+          "door_R",
+          "window_R_trim",
+          "window_R",
+          "vent_divider_R",
+          "door_handle_R"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": {
+        "type": "revolute",
+        "pivot": [
+          -0.86,
+          0.82,
+          -0.737
+        ],
+        "enabled": false,
+        "source": "advisory",
+        "owner": "door_R"
+      },
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "limits": {
+        "min": 0,
+        "max": 62,
+        "unit": "deg",
+        "continuous": false
+      }
+    },
+    {
+      "name": "window_R_trim",
+      "role": "window R trim",
+      "parent": "Suspension",
+      "pivot": [
+        -0.235,
+        1.532,
+        -0.703
+      ],
+      "movable": true,
+      "material": "Polished nickel",
+      "triangles": 288,
+      "interactions": {
+        "selectable": true,
+        "label": "Right door",
+        "target": "door_R",
+        "hitMeshes": [
+          "door_R",
+          "window_R_trim",
+          "window_R",
+          "vent_divider_R",
+          "door_handle_R"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": {
+        "type": "revolute",
+        "pivot": [
+          -0.86,
+          0.82,
+          -0.737
+        ],
+        "enabled": false,
+        "source": "advisory",
+        "owner": "door_R"
+      },
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "limits": {
+        "min": 0,
+        "max": 62,
+        "unit": "deg",
+        "continuous": false
+      }
+    },
+    {
+      "name": "window_R",
+      "role": "window R",
+      "parent": "Suspension",
+      "pivot": [
+        -0.235,
+        1.532,
+        -0.703
+      ],
+      "movable": true,
+      "material": "Midnight glass",
+      "triangles": 92,
+      "interactions": {
+        "selectable": true,
+        "label": "Right door",
+        "target": "door_R",
+        "hitMeshes": [
+          "door_R",
+          "window_R_trim",
+          "window_R",
+          "vent_divider_R",
+          "door_handle_R"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": {
+        "type": "revolute",
+        "pivot": [
+          -0.86,
+          0.82,
+          -0.737
+        ],
+        "enabled": false,
+        "source": "advisory",
+        "owner": "door_R"
+      },
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "limits": {
+        "min": 0,
+        "max": 62,
+        "unit": "deg",
+        "continuous": false
+      }
+    },
+    {
+      "name": "vent_divider_R",
+      "role": "vent divider R",
+      "parent": "Suspension",
+      "pivot": [
+        -0.389,
+        1.532,
+        -0.703
+      ],
+      "movable": true,
+      "material": "Polished nickel",
+      "triangles": 44,
+      "interactions": {
+        "selectable": true,
+        "label": "Right door",
+        "target": "door_R",
+        "hitMeshes": [
+          "door_R",
+          "window_R_trim",
+          "window_R",
+          "vent_divider_R",
+          "door_handle_R"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": {
+        "type": "revolute",
+        "pivot": [
+          -0.86,
+          0.82,
+          -0.737
+        ],
+        "enabled": false,
+        "source": "advisory",
+        "owner": "door_R"
+      },
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "limits": {
+        "min": 0,
+        "max": 62,
+        "unit": "deg",
+        "continuous": false
+      }
+    },
+    {
+      "name": "door_handle_R",
+      "role": "door handle R",
+      "parent": "Suspension",
+      "pivot": [
+        0.014,
+        1.113,
+        -0.753
+      ],
+      "movable": true,
+      "material": "Polished nickel",
+      "triangles": 92,
+      "interactions": {
+        "selectable": true,
+        "label": "Right door",
+        "target": "door_R",
+        "hitMeshes": [
+          "door_R",
+          "window_R_trim",
+          "window_R",
+          "vent_divider_R",
+          "door_handle_R"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": {
+        "type": "revolute",
+        "pivot": [
+          -0.86,
+          0.82,
+          -0.737
+        ],
+        "enabled": false,
+        "source": "advisory",
+        "owner": "door_R"
+      },
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "limits": {
+        "min": 0,
+        "max": 62,
+        "unit": "deg",
+        "continuous": false
+      }
+    },
+    {
+      "name": "sill_trim_R",
+      "role": "sill trim R",
+      "parent": "Suspension",
+      "pivot": [
+        -0.015,
+        0.236,
+        -0.904
+      ],
+      "movable": true,
+      "material": "Polished nickel",
+      "triangles": 60,
+      "interactions": {
+        "selectable": true,
+        "label": "Right running board",
+        "target": "running_board_R",
+        "hitMeshes": [
+          "running_board_R",
+          "sill_trim_R"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "bed_rail_R",
+      "role": "bed rail R",
+      "parent": "Suspension",
+      "pivot": [
+        1.423,
+        1.146,
+        -0.691
+      ],
+      "movable": true,
+      "material": "Polished nickel",
+      "triangles": 60,
+      "interactions": {
+        "selectable": true,
+        "label": "Pickup bed",
+        "target": "bed",
+        "hitMeshes": [
+          "bed",
+          "bed_front",
+          "bed_side_L",
+          "apron_L",
+          "rear_apron_L",
+          "bed_side_R",
+          "apron_R",
+          "rear_apron_R",
+          "bed_rail_L",
+          "wheel_liner_L",
+          "bed_rail_R",
+          "wheel_liner_R"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "tail_lamp_rim_R",
+      "role": "tail lamp rim R",
+      "parent": "Suspension",
+      "pivot": [
+        2.44,
+        0.546,
+        -0.604
+      ],
+      "movable": true,
+      "material": "Polished nickel",
+      "triangles": 92,
+      "interactions": {
+        "selectable": true,
+        "label": "Right taillight",
+        "target": "taillight_R",
+        "hitMeshes": [
+          "tail_lamp_rim_R",
+          "taillight_R"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "taillight_R",
+      "role": "taillight R",
+      "parent": "Suspension",
+      "pivot": [
+        2.459,
+        0.546,
+        -0.604
+      ],
+      "movable": true,
+      "material": "Ruby",
+      "triangles": 92,
+      "interactions": {
+        "selectable": true,
+        "label": "Right taillight",
+        "target": "taillight_R",
+        "hitMeshes": [
+          "tail_lamp_rim_R",
+          "taillight_R"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "hubcap_FR",
+      "role": "hubcap FR",
+      "parent": "wheel_FR",
+      "pivot": [
+        -1.49,
+        0.354,
+        -0.747
+      ],
+      "movable": true,
+      "material": "Polished nickel",
+      "triangles": 1020,
+      "interactions": {
+        "selectable": true,
+        "label": "Front right wheel",
+        "target": "wheel_FR",
+        "hitMeshes": [
+          "tire_FR",
+          "hubcap_FR"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "toggleSpin",
+          "clear"
+        ]
+      },
+      "hinge": {
+        "type": "axle",
+        "pivot": [
+          -1.49,
+          0.354,
+          -0.747
+        ],
+        "owner": "wheel_FR",
+        "enabled": true,
+        "source": "Wheel_Spin"
+      },
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "limits": {
+        "min": null,
+        "max": null,
+        "unit": "deg",
+        "continuous": true
+      }
+    },
+    {
+      "name": "hubcap_RR",
+      "role": "hubcap RR",
+      "parent": "wheel_RR",
+      "pivot": [
+        1.49,
+        0.354,
+        -0.747
+      ],
+      "movable": true,
+      "material": "Polished nickel",
+      "triangles": 1020,
+      "interactions": {
+        "selectable": true,
+        "label": "Rear right wheel",
+        "target": "wheel_RR",
+        "hitMeshes": [
+          "tire_RR",
+          "hubcap_RR"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "toggleSpin",
+          "clear"
+        ]
+      },
+      "hinge": {
+        "type": "axle",
+        "pivot": [
+          1.49,
+          0.354,
+          -0.747
+        ],
+        "owner": "wheel_RR",
+        "enabled": true,
+        "source": "Wheel_Spin"
+      },
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "limits": {
+        "min": null,
+        "max": null,
+        "unit": "deg",
+        "continuous": true
+      }
+    },
+    {
+      "name": "wheel_liner_R",
+      "role": "wheel liner R",
+      "parent": "Suspension",
+      "pivot": [
+        1.49,
+        0.48,
+        -0.505
+      ],
+      "movable": true,
+      "material": "Recess",
+      "triangles": 60,
+      "interactions": {
+        "selectable": true,
+        "label": "Pickup bed",
+        "target": "bed",
+        "hitMeshes": [
+          "bed",
+          "bed_front",
+          "bed_side_L",
+          "apron_L",
+          "rear_apron_L",
+          "bed_side_R",
+          "apron_R",
+          "rear_apron_R",
+          "bed_rail_L",
+          "wheel_liner_L",
+          "bed_rail_R",
+          "wheel_liner_R"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "rear_iron_R",
+      "role": "rear iron R",
+      "parent": "Suspension",
+      "pivot": [
+        2.406,
+        0.268,
+        -0.406
+      ],
+      "movable": true,
+      "material": "Recess",
+      "triangles": 60,
+      "interactions": {
+        "selectable": true,
+        "label": "Rear bumper",
+        "target": "rear_bumper",
+        "hitMeshes": [
+          "rear_bumper",
+          "rear_iron_L",
+          "rear_iron_R"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "exhaust_pipe",
+      "role": "exhaust pipe",
+      "parent": "Suspension",
+      "pivot": [
+        2.438,
+        0.172,
+        -0.561
+      ],
+      "movable": true,
+      "material": "Polished nickel",
+      "triangles": 160,
+      "interactions": {
+        "selectable": true,
+        "label": "Exhaust pipe",
+        "target": "exhaust_pipe",
+        "hitMeshes": [
+          "exhaust_pipe",
+          "exhaust_throat"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "toggleEngine",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    },
+    {
+      "name": "exhaust_throat",
+      "role": "exhaust throat",
+      "parent": "Suspension",
+      "pivot": [
+        2.438,
+        0.172,
+        -0.561
+      ],
+      "movable": true,
+      "material": "Recess",
+      "triangles": 60,
+      "interactions": {
+        "selectable": true,
+        "label": "Exhaust pipe",
+        "target": "exhaust_pipe",
+        "hitMeshes": [
+          "exhaust_pipe",
+          "exhaust_throat"
+        ],
+        "hover": {
+          "enter": "highlightAndLabel",
+          "leave": "restoreUnlessSelected",
+          "cursor": "pointer"
+        },
+        "click": {
+          "primary": "toggleSelection",
+          "showActions": true
+        },
+        "actions": [
+          "focus",
+          "toggleEngine",
+          "clear"
+        ]
+      },
+      "hinge": null,
+      "axis": null,
+      "limits": null
+    }
+  ],
+  "anchors": {
+    "ANCHOR_origin_ground": [
+      0,
+      0,
+      0
+    ],
+    "ANCHOR_exhaust": [
+      2.478,
+      0.172,
+      -0.561
+    ],
+    "ANCHOR_headlight_L": [
+      -2.508,
+      0.626,
+      0.548
+    ],
+    "ANCHOR_headlight_R": [
+      -2.508,
+      0.626,
+      -0.548
+    ],
+    "ANCHOR_cabin": [
+      -0.18,
+      1.3,
+      0
+    ]
+  },
+  "materials": [
+    {
+      "name": "Harvest Gold",
+      "sRGB": "#C19D25",
+      "roughness": 0.485,
+      "metallic": 0.055,
+      "emissionStrength": 0,
+      "coatWeight": 0.073,
+      "coatRoughness": 0.449
+    },
+    {
+      "name": "Polished nickel",
+      "sRGB": "#B6BBC4",
+      "roughness": 0.247,
+      "metallic": 1,
+      "emissionStrength": 0
+    },
+    {
+      "name": "Rubber",
+      "sRGB": "#141828",
+      "roughness": 0.69,
+      "metallic": 0,
+      "emissionStrength": 0
+    },
+    {
+      "name": "Recess",
+      "sRGB": "#131323",
+      "roughness": 0.48,
+      "metallic": 0.28,
+      "emissionStrength": 0
+    },
+    {
+      "name": "Midnight glass",
+      "sRGB": "#090D20",
+      "roughness": 0.39,
+      "metallic": 0,
+      "emissionStrength": 0,
+      "specularIORLevel": 0.033
+    },
+    {
+      "name": "Sealed beam",
+      "sRGB": "#FAEBD4",
+      "roughness": 0.29,
+      "metallic": 0.04,
+      "emissionStrength": 2.85
+    },
+    {
+      "name": "Ruby",
+      "sRGB": "#A21C13",
+      "roughness": 0.26,
+      "metallic": 0.32,
+      "emissionStrength": 0
+    },
+    {
+      "name": "Soot",
+      "sRGB": "#343846",
+      "roughness": 0.95,
+      "metallic": 0,
+      "emissionStrength": 0
+    }
+  ],
+  "colliders": [
+    {
+      "name": "COL_body",
+      "shape": "box",
+      "size": [
+        3.46,
+        0.914,
+        1.72
+      ],
+      "offset": [
+        -0.755,
+        0.693,
+        0
+      ],
+      "massHintKg": 740,
+      "vertices": 8
+    },
+    {
+      "name": "COL_cabin",
+      "shape": "box",
+      "size": [
+        1.263,
+        0.774,
+        1.381
+      ],
+      "offset": [
+        -0.29,
+        1.513,
+        0
+      ],
+      "massHintKg": 235,
+      "vertices": 8
+    },
+    {
+      "name": "COL_bed",
+      "shape": "box",
+      "size": [
+        2.04,
+        0.86,
+        1.519
+      ],
+      "offset": [
+        1.43,
+        0.715,
+        0
+      ],
+      "massHintKg": 325,
+      "vertices": 8
+    },
+    {
+      "name": "COL_wheel_FL",
+      "shape": "cylinder",
+      "size": [
+        0.708,
+        0.708,
+        0.294
+      ],
+      "offset": [
+        -1.49,
+        0.354,
+        0.747
+      ],
+      "massHintKg": 25,
+      "vertices": 32,
+      "axis": "Z",
+      "radius": 0.354,
+      "height": 0.294
+    },
+    {
+      "name": "COL_wheel_RL",
+      "shape": "cylinder",
+      "size": [
+        0.708,
+        0.708,
+        0.294
+      ],
+      "offset": [
+        1.49,
+        0.354,
+        0.747
+      ],
+      "massHintKg": 25,
+      "vertices": 32,
+      "axis": "Z",
+      "radius": 0.354,
+      "height": 0.294
+    },
+    {
+      "name": "COL_wheel_FR",
+      "shape": "cylinder",
+      "size": [
+        0.708,
+        0.708,
+        0.294
+      ],
+      "offset": [
+        -1.49,
+        0.354,
+        -0.747
+      ],
+      "massHintKg": 25,
+      "vertices": 32,
+      "axis": "Z",
+      "radius": 0.354,
+      "height": 0.294
+    },
+    {
+      "name": "COL_wheel_RR",
+      "shape": "cylinder",
+      "size": [
+        0.708,
+        0.708,
+        0.294
+      ],
+      "offset": [
+        1.49,
+        0.354,
+        -0.747
+      ],
+      "massHintKg": 25,
+      "vertices": 32,
+      "axis": "Z",
+      "radius": 0.354,
+      "height": 0.294
+    },
+    {
+      "name": "COL_full",
+      "shape": "convexHull",
+      "size": [
+        5.076,
+        1.9,
+        1.88
+      ],
+      "offset": [
+        -0.038,
+        0.95,
+        0
+      ],
+      "massHintKg": 1400,
+      "vertices": 22,
+      "points": [
+        [
+          -2.538,
+          -0.73,
+          0.81
+        ],
+        [
+          -2.538,
+          -0.73,
+          -0.81
+        ],
+        [
+          -2.362,
+          -0.06,
+          0.84
+        ],
+        [
+          -2.362,
+          -0.06,
+          -0.84
+        ],
+        [
+          -2.122,
+          0.24,
+          0.72
+        ],
+        [
+          -2.122,
+          0.24,
+          -0.72
+        ],
+        [
+          -0.792,
+          0.95,
+          0.68
+        ],
+        [
+          -0.792,
+          0.95,
+          -0.68
+        ],
+        [
+          0.358,
+          0.95,
+          0.68
+        ],
+        [
+          0.358,
+          0.95,
+          -0.68
+        ],
+        [
+          2.478,
+          0.27,
+          0.74
+        ],
+        [
+          2.478,
+          0.27,
+          -0.74
+        ],
+        [
+          2.538,
+          -0.74,
+          0.8
+        ],
+        [
+          2.538,
+          -0.74,
+          -0.8
+        ],
+        [
+          -1.452,
+          -0.95,
+          0.88
+        ],
+        [
+          -1.452,
+          -0.95,
+          -0.88
+        ],
+        [
+          1.528,
+          -0.95,
+          0.88
+        ],
+        [
+          1.528,
+          -0.95,
+          -0.88
+        ],
+        [
+          -1.452,
+          -0.19,
+          0.94
+        ],
+        [
+          -1.452,
+          -0.19,
+          -0.94
+        ],
+        [
+          1.528,
+          -0.19,
+          0.94
+        ],
+        [
+          1.528,
+          -0.19,
+          -0.94
+        ]
+      ],
+      "alternative": true
+    }
+  ],
+  "colliderScene": "Physics",
+  "colliderMode": "Use seven primitives OR COL_full. Hull points relative to offset.",
+  "animations": [
+    {
+      "name": "Idle_Shake",
+      "duration": 10.4,
+      "loop": true,
+      "when": "IDLE from crank end"
+    },
+    {
+      "name": "Engine_Start",
+      "duration": 1.5,
+      "loop": false,
+      "when": "OFF to CRANKING"
+    },
+    {
+      "name": "Wheel_Spin",
+      "duration": 1,
+      "loop": true,
+      "when": "Optional forward travel at 1 rev/s"
+    }
+  ],
+  "states": [
+    "OFF",
+    "CRANKING",
+    "IDLE"
+  ],
+  "transitions": [
+    {
+      "source": "OFF",
+      "event": "start",
+      "target": "CRANKING"
+    },
+    {
+      "source": "CRANKING",
+      "event": "after 1.5 s",
+      "target": "IDLE"
+    },
+    {
+      "source": "IDLE",
+      "event": "stop",
+      "target": "OFF"
+    },
+    {
+      "source": "CRANKING",
+      "event": "stop",
+      "target": "OFF"
+    }
+  ],
+  "smoke": {
+    "anchor": "ANCHOR_exhaust",
+    "delay": 2,
+    "rate": 23,
+    "pool": 46,
+    "lifetime": [
+      1.5,
+      1.93
+    ],
+    "radii": [
+      0.082,
+      0.096,
+      0.112,
+      0.126
+    ],
+    "sizeRange": [
+      0.082,
+      0.126
+    ],
+    "velocity": [
+      [
+        0.46,
+        0.51,
+        1.76
+      ],
+      [
+        0.86,
+        1.09,
+        2.34
+      ]
+    ],
+    "horizontalDrag": 1.08,
+    "horizontalDistance": "v * (1-exp(-horizontalDrag*t)) / horizontalDrag",
+    "drift": [
+      0,
+      0.06,
+      0
+    ],
+    "spread": 0.184,
+    "angularSpeed": [
+      0.35,
+      1.16
+    ],
+    "color": "#343846",
+    "opacityCurve": [
+      [
+        0,
+        0
+      ],
+      [
+        0.06,
+        0.98
+      ],
+      [
+        0.48,
+        0.94
+      ],
+      [
+        0.8,
+        0.65
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "scaleCurve": [
+      [
+        0,
+        0.67
+      ],
+      [
+        0.29,
+        1
+      ],
+      [
+        0.66,
+        0.9
+      ],
+      [
+        1,
+        0.68
+      ]
+    ],
+    "units": "seconds, puffs/s, metres, m/s, m/s^2, rad/s. Curves use normalized age."
+  },
+  "headlights": {
+    "material": "Sealed beam",
+    "anchors": [
+      "ANCHOR_headlight_L",
+      "ANCHOR_headlight_R"
+    ],
+    "emissiveStrength": 2.85,
+    "driver": "LampGain.scale.x",
+    "behavior": "Start ramps 0 to 1 over 0.21\u20130.66 s. Stop turns off. Toggle overrides until next start/stop."
+  },
+  "audio": {
+    "engine_start": "once on start",
+    "idle_loop": "loop on IDLE, stop on OFF",
+    "note": "Source MP4 has an audio track. User will supply both sound files."
+  },
+  "triangles": 23110,
+  "textures": [],
+  "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_materials_clearcoat",
+    "KHR_materials_emissive_strength",
+    "KHR_materials_specular"
+  ],
+  "bytes": 314008
+}

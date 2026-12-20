@@ -1,0 +1,29 @@
+{
+  "tag": "M9",
+  "initialJS": 136807,
+  "jsRequested": 511021,
+  "studio": {
+    "fps": 75,
+    "calls": 64,
+    "triangles": 47444,
+    "textures": 7,
+    "geometries": 26,
+    "dpr": 1,
+    "heapMB": 17,
+    "low": false,
+    "zone": -1,
+    "speed": 0
+  },
+  "world": {
+    "fps": 69,
+    "calls": 45,
+    "triangles": 42486,
+    "textures": 5,
+    "geometries": 35,
+    "dpr": 1,
+    "heapMB": 29,
+    "low": false,
+    "zone": -1,
+    "speed": 6.5
+  }
+}

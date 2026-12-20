@@ -1,0 +1,6 @@
+assets
+docs
+supabase
+tests
+*.log
+.env*

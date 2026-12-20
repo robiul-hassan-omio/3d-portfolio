@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>F-100 • Pickup studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#1e284e;color:#f9f9f2;font-family:system-ui,sans-serif;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header,footer{position:fixed;left:4%;right:4%;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+header{top:5%;align-items:start}h1{font:italic 900 clamp(32px,4.2vw,64px)/1 Arial;letter-spacing:-.07em;margin:0}
+small,#status,.hint{font:600 11px/1.5 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.14em}
+small{display:block;margin-top:9px;color:#d3d9eb}#status{display:flex;align-items:center;gap:10px;padding:9px 15px;border-radius:30px;background:#0d173762;border:1px solid #ffffff26}
+#status:before{content:"";width:8px;height:8px;border-radius:50%;background:#b5c1d0}
+#status[data-state=IDLE]:before{background:#82f3bd;box-shadow:0 0 12px #52f5ae}#status[data-state=CRANKING]:before{background:#ffd85e}
+footer{bottom:5%;flex-direction:column;gap:14px}.hint{color:#dce3f6;font-weight:500;font-size:10px;letter-spacing:.1em;text-shadow:0 1px 3px #131d49}
+nav{display:flex;align-items:center;justify-content:center;padding:6px;gap:4px;background:#0c1531bd;backdrop-filter:blur(14px);border-radius:20px;border:1px solid #ffffff22;pointer-events:auto;box-shadow:0 12px 50px #11142a46}
+button{color:inherit;background:transparent;border:0;border-radius:14px;padding:14px 18px;display:flex;gap:9px;align-items:center;justify-content:center;cursor:pointer;font:600 14px system-ui;transition:background .2s}button:hover{background:#ffffff1c}button:focus-visible{outline:2px solid #ffdf62}button[aria-pressed=true]{background:#ffffff18;color:#ffda65}#power{background:#ffd45b;color:#171a28}#power:hover{background:#ffe292}#power.running{background:#fff3dc}
+svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:670px){button{padding:12px 9px;font-size:12px;gap:6px}button svg{width:16px}nav{gap:0}#reset span,#spin span{display:none}.hint{font-size:9px}small{font-size:9px}}
+@media(max-width:440px){button{flex-direction:column;font-size:10px;min-width:47px}#reset span,#spin span{display:block}footer{bottom:4%}#status{font-size:10px}}
+[hidden]{display:none!important}
+#hoverName,#inspector{position:fixed;background:#0d1737df;backdrop-filter:blur(14px);border:1px solid #ffffff26;color:#fff;box-shadow:0 6px 26px #08113533;z-index:3}
+#hoverName{padding:7px 12px;border-radius:9px;pointer-events:none;font-size:13px}
+#inspector{top:calc(5% + 53px);right:4%;border-radius:16px;padding:13px 15px;min-width:180px}
+#partLabel{font-size:16px}#actions{display:flex;align-items:center;gap:6px;margin-top:10px}
+#actions button{padding:8px 12px;background:#ffffff18;font-size:13px;border-radius:8px}
+#actions button:hover{color:#ffdb6c;background:#ffffff28}
+#actions [data-action=clear]{position:absolute;right:6px;top:6px;font-size:22px;padding:0 9px;background:transparent;font-weight:400}
+@media(max-width:670px){#inspector{top:calc(5% + 71px)}}
+</style></head><body>
+<header><div><h1>F-100</h1><small>Harvest gold &nbsp; / &nbsp; Pickup</small></div><div id="status" role="status">Loading</div></header>
+<div id="hoverName" hidden></div><aside id="inspector" hidden><strong id="partLabel" aria-live="polite"></strong><div id="actions"></div></aside>
+<footer><div class="hint">Select a part &nbsp; · &nbsp; Drag to orbit &nbsp; · &nbsp; Scroll to zoom</div>
+<nav aria-label="Vehicle">
+<button id="power" title="Engine (E)"><svg viewBox="0 0 24 24"><path d="M12 2v10M6 5a9 9 0 1 0 12 0"/></svg><span>Start engine</span></button>
+<button id="lights" aria-pressed="false" title="Toggle headlights (L)"><svg viewBox="0 0 24 24"><path d="M13 4Q22 4 22 12T13 20Q9 12 13 4ZM2 8l6-2m-6 7 6-2m-6 7 6-2"/></svg>Headlights</button>
+<button id="debug" aria-pressed="false" title="Toggle debug colliders (C)"><svg viewBox="0 0 24 24"><path d="M12 2 2 7v10l10 5 10-5V7L12 2Zm0 20V12L2 7m10 5 10-5"/></svg>Colliders</button>
+<button id="spin" aria-pressed="false" title="Wheel spin (W)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6m0 6v6M3 12h6m6 0h6"/></svg><span>Wheels</span></button>
+<button id="reset" title="Reset view (R)"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg><span>View</span></button>
+</nav></footer><script src="./three.bundle.js"></script><script src="./main.js"></script></body></html>

@@ -1,0 +1,254 @@
+.pages {
+  max-width: 1540px;
+  margin: auto;
+  padding: 0 6vw;
+  min-height: 100svh;
+  background: radial-gradient(ellipse at 90% 22%, #1a1d22, transparent 45%);
+}
+.pages header,
+.pages nav,
+.pages footer,
+.pages a,
+.pages button,
+.pages .compose > div,
+.policy div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pages header,
+.pages footer {
+  justify-content: space-between;
+  padding: 34px 0;
+  border-bottom: 1px solid #ffffff20;
+}
+.pages .word {
+  font-weight: 700;
+  font-size: 24px;
+  transform: skew(-14deg);
+  letter-spacing: -0.07em;
+}
+.word i {
+  height: 18px;
+  width: 24px;
+  background: repeating-linear-gradient(
+    100deg,
+    var(--accent) 0 5px,
+    transparent 5px 8px
+  );
+}
+.pages nav,
+.pages footer {
+  gap: 3vw;
+  text-transform: capitalize;
+  font-size: 14px;
+}
+.pages a:hover,
+.pages a[aria-current],
+.pages h1 span {
+  color: var(--accent);
+}
+.pages .return,
+.pages small,
+.compose label {
+  font: 500 11px var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #adb1bc;
+}
+.pages .return {
+  margin: 60px 0 34px;
+  width: max-content;
+}
+.pages h1 {
+  font: clamp(56px, 11vw, 180px)/1.13 Anton;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  animation: settle 0.7s both;
+  margin-bottom: 7vh;
+}
+.featurelist article,
+.pages .bio {
+  display: grid;
+  grid-template-columns: 4fr 5fr;
+  gap: 6vw;
+  padding: 4vw 0;
+  border-top: 1px solid #ffffff30;
+  align-items: center;
+  animation: settle 0.8s both;
+}
+.featurelist article:nth-child(2) {
+  animation-delay: 0.14s;
+}
+.featurelist article:nth-child(3) {
+  animation-delay: 0.28s;
+}
+.pages h2 {
+  font-size: clamp(32px, 4vw, 75px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+  margin: 24px 0;
+}
+.pages p {
+  font: clamp(16px, 1.5vw, 22px)/1.65 "Space Grotesk Variable";
+  color: #bec1ca;
+  margin: 20px 0 36px;
+}
+.pages section a,
+.pages button,
+.compose a {
+  font-weight: 700;
+  width: fit-content;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--accent);
+}
+.featurelist img,
+.synth {
+  width: 100%;
+  aspect-ratio: 1.7;
+  object-fit: cover;
+  border-radius: 16px;
+  transition: transform 0.3s;
+}
+.featurelist img:hover {
+  transform: scale(1.02);
+}
+.pages footer {
+  border-bottom: 0;
+  border-top: 1px solid #ffffff20;
+  margin-top: 5vw;
+}
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.stack a {
+  padding: 14px 22px;
+  background: #ffedce;
+  color: #151315;
+  border-radius: 50px;
+  font-size: clamp(17px, 2vw, 36px);
+  font-weight: 600;
+  animation: fall 0.65s both;
+}
+.stack a:nth-child(even) {
+  background: var(--accent);
+}
+.stack a:hover {
+  background: #fff;
+  color: #191a1d;
+}
+.synth {
+  background: #1a262a;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 6%;
+}
+.synth button {
+  width: 10%;
+  background: #8bd9cc;
+  color: #132323;
+  border-radius: 6px;
+  justify-content: center;
+  align-items: flex-end;
+  transition: transform 0.25s;
+  border: 0;
+}
+.synth button[data-on="true"] {
+  background: #ff8359;
+  transform: translateY(-10px);
+}
+.compose {
+  background: #1a1c21;
+  padding: 28px;
+  border-radius: 18px;
+  animation: grow 0.55s both;
+}
+.compose textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  min-height: 150px;
+  margin: 16px 0;
+  padding: 15px;
+  background: #101114;
+  border-radius: 8px;
+}
+.compose output {
+  display: block;
+  margin-top: 12px;
+  color: #b4d995;
+}
+.pages .offline {
+  font: 12px var(--mono);
+  color: #ffa16c;
+}
+.policy {
+  max-width: 740px;
+  animation: settle 0.55s both;
+}
+.policy button {
+  padding: 12px;
+}
+.pages button:disabled {
+  opacity: 0.5;
+}
+@keyframes settle {
+  from {
+    transform: translateY(22px);
+    opacity: 0;
+  }
+}
+@keyframes fall {
+  from {
+    transform: translateY(-40px) rotate(-8deg);
+    opacity: 0;
+  }
+}
+@keyframes grow {
+  from {
+    opacity: 0;
+    transform: scaleX(0.82);
+  }
+}
+@media (max-width: 740px) {
+  .featurelist article,
+  .pages .bio {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 38px 0;
+  }
+  .pages nav {
+    font-size: 12px;
+  }
+  .pages .word {
+    font-size: 18px;
+    gap: 5px;
+  }
+  .pages .word i {
+    width: 14px;
+    height: 14px;
+  }
+  .pages h1 {
+    margin-bottom: 5vh;
+  }
+  .pages .return {
+    margin-top: 40px;
+  }
+  .pages p {
+    margin-bottom: 15px;
+  }
+  .featurelist img,
+  .synth {
+    grid-row: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pages * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

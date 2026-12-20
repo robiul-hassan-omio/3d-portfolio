@@ -1,0 +1,123 @@
+@import "tailwindcss";
+@import "@fontsource-variable/space-grotesk/index.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
+@import "@fontsource/anton/latin-400.css";
+@import "@fontsource/barlow-condensed/latin-800.css";
+:root {
+  color-scheme: dark;
+  --accent: #ff5d27;
+  --paper: #f1f1eb;
+  --mono: "IBM Plex Mono", monospace;
+}
+body {
+  margin: 0;
+  background: #08090b;
+  color: var(--paper);
+  font-family: "Space Grotesk Variable", sans-serif;
+}
+button,
+a {
+  cursor: pointer;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+@keyframes settle {
+  from {
+    transform: translateY(22px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+.shell .curtain {
+  background: linear-gradient(155deg, #0d1016 20%, #523222 100%);
+}
+.world .nav {
+  animation: settle 0.5s both;
+}
+.arrival {
+  display: flex;
+  position: fixed;
+  inset: 0;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #090b0e;
+  gap: 2.6svh;
+}
+.arrival .loading {
+  position: fixed;
+  inset: 0;
+  background: #08090b;
+  display: grid;
+  place-items: center;
+  z-index: 100;
+}
+.arrival .atom {
+  display: block;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from -30deg,
+    #ff622b 0 60deg,
+    transparent 60deg 120deg
+  );
+  mask: radial-gradient(circle, #000 0 12%, transparent 13% 23%, #000 24%);
+  animation: spin 1.3s linear infinite;
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.arrival header {
+  display: flex;
+  align-items: center;
+  width: 88%;
+  justify-content: space-between;
+  font: 500 13px "Space Grotesk Variable";
+  padding-bottom: 3svh;
+}
+.arrival b {
+  color: #ff733f;
+  font-size: 18px;
+  font-weight: 700;
+  font-style: italic;
+}
+.arrival small {
+  font: 10px var(--mono);
+  letter-spacing: 0.15em;
+}
+.arrival img {
+  width: min(100vw, 52svh);
+  height: auto;
+  aspect-ratio: 480/549;
+  mask-image: linear-gradient(transparent, #000 6% 91%, transparent);
+}
+.arrival .join {
+  background: #ff6a31;
+  border-radius: 40px;
+  color: #110e0c;
+  padding: 15px 25px;
+  font-weight: 700;
+}
+.arrival .light-link {
+  font-size: 13px;
+  color: #c4c4c4;
+}
+@media (max-width: 740px) {
+  .arrival .loading:not(.pending) {
+    display: none;
+  }
+}

@@ -1,0 +1,217 @@
+.panel {
+  font: 14px "Space Grotesk Variable";
+  min-height: 100dvh;
+  background: #101114;
+  color: #faf6ec;
+  accent-color: var(--accent);
+}
+.panel h1,
+.panel h2 {
+  font: 36px Anton;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+.panel a {
+  color: #ff8d56;
+  font-weight: bold;
+}
+.panel input:not([type="checkbox"], [type="range"]),
+.panel select {
+  display: block;
+  background: #22252a;
+  padding: 10px;
+  border: 1px solid #fff2;
+  border-radius: 6px;
+  color: white;
+  width: 100%;
+  margin-top: 6px;
+}
+.panel input[type="color"] {
+  height: 45px;
+}
+.panel input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+}
+.panel [hidden] {
+  display: none !important;
+}
+.panel label {
+  display: block;
+  color: #ccc;
+}
+.login {
+  display: grid;
+  place-items: center;
+}
+.login form {
+  max-width: 415px;
+  padding: 34px;
+  display: grid;
+  gap: 18px;
+  background: #18191e;
+  border: 1px solid #fff2;
+  border-radius: 15px;
+}
+.editor {
+  display: grid;
+  grid-template-columns: 150px 320px 1fr;
+  grid-template-rows: 72px 1fr;
+  height: 100dvh;
+}
+.editor header,
+.panel .line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.editor header {
+  grid-column: 1/-1;
+  border-bottom: 1px solid #fff2;
+  padding: 12px 3vw;
+}
+.editor output {
+  margin-left: auto;
+  color: #ffad7d;
+  max-width: 35%;
+}
+.editor nav,
+.editor section {
+  overflow: auto;
+  padding: 18px;
+}
+.editor nav button,
+.revision {
+  display: block;
+  text-align: left;
+  padding: 10px;
+  width: 100%;
+  border-radius: 6px;
+}
+.editor nav button[aria-pressed="true"] {
+  background: #ff702c;
+  color: black;
+  font-weight: bold;
+}
+.options {
+  background: #191b20;
+}
+.panel .options > * {
+  margin: 12px 0;
+}
+.panel .line button {
+  color: #ff9968;
+  padding: 5px;
+}
+.panel .line button:hover {
+  color: #fff;
+}
+.setting {
+  border-top: 1px solid #fff1;
+  padding: 6px 0;
+}
+.setting input[type="range"] {
+  width: 100%;
+  margin-top: 8px;
+}
+.panel iframe {
+  width: 100%;
+  height: calc(100% - 96px);
+  border-radius: 10px;
+  margin: 15px 0;
+  border: 1px solid #fff2;
+}
+.panel small {
+  color: #bbb;
+}
+.panel h3 {
+  font-weight: bold;
+  margin: 14px 0 6px;
+}
+.panel .revision {
+  background: #fff1;
+  overflow-wrap: anywhere;
+}
+.panel .chart {
+  display: flex;
+  align-items: end;
+  gap: 4px;
+  height: 66px;
+}
+.chart i {
+  background: #ff723a;
+  flex: 1;
+}
+.pie {
+  width: 70px;
+  height: 70px;
+  border-radius: 100%;
+  mask: radial-gradient(circle, transparent 37%, black 38%);
+}
+@media (max-width: 900px) {
+  .editor {
+    display: block;
+    height: auto;
+  }
+  .editor nav {
+    display: flex;
+  }
+  .editor nav button {
+    width: auto;
+  }
+  .panel iframe {
+    height: 66vh;
+  }
+  .panel output {
+    max-width: 100%;
+  }
+}
+.login {
+  padding: 32px 0;
+  background:
+    radial-gradient(ellipse at 50% 12%, #28252a, transparent 62%), #0c0d10;
+}
+.login form {
+  width: min(92vw, 420px);
+  box-shadow: 0 32px 60px #0004;
+}
+.login form p {
+  line-height: 1.55;
+  color: #c6c6d2;
+}
+.login img {
+  background: white;
+  justify-self: center;
+  padding: 8px;
+}
+.login .access-link {
+  color: #ff945d;
+  cursor: pointer;
+  text-align: left;
+  font-weight: 600;
+}
+.login .access-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #9c9aa3;
+  text-transform: uppercase;
+  font: 11px monospace;
+}
+.access-divider::before,
+.access-divider::after {
+  content: "";
+  height: 1px;
+  background: #fff2;
+  flex: 1;
+}
+.login [role="status"] {
+  color: #ffc194;
+}
+.login button:focus-visible,
+.login a:focus-visible {
+  outline: 2px solid #ff8240;
+  outline-offset: 4px;
+}

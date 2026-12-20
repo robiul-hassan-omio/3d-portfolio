@@ -1,0 +1,29 @@
+{
+  "tag": "M7",
+  "initialJS": 136733,
+  "jsRequested": 510828,
+  "studio": {
+    "fps": 75,
+    "calls": 64,
+    "triangles": 47484,
+    "textures": 7,
+    "geometries": 26,
+    "dpr": 1,
+    "heapMB": 16,
+    "low": false,
+    "zone": -1,
+    "speed": 0
+  },
+  "world": {
+    "fps": 75,
+    "calls": 45,
+    "triangles": 42486,
+    "textures": 7,
+    "geometries": 52,
+    "dpr": 1,
+    "heapMB": 30,
+    "low": false,
+    "zone": -1,
+    "speed": 6.6
+  }
+}

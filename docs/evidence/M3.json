@@ -1,0 +1,29 @@
+{
+  "tag": "M3",
+  "initialJS": 135509,
+  "jsRequested": 497792,
+  "studio": {
+    "fps": 3,
+    "calls": 31,
+    "triangles": 23144,
+    "textures": 6,
+    "geometries": 26,
+    "dpr": 1,
+    "heapMB": 16,
+    "low": true,
+    "zone": -1,
+    "speed": 0
+  },
+  "world": {
+    "fps": 1,
+    "calls": 46,
+    "triangles": 42526,
+    "textures": 5,
+    "geometries": 36,
+    "dpr": 1,
+    "heapMB": 25,
+    "low": true,
+    "zone": -1,
+    "speed": 8.7
+  }
+}

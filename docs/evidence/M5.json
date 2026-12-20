@@ -1,0 +1,29 @@
+{
+  "tag": "M5",
+  "initialJS": 136705,
+  "jsRequested": 506366,
+  "studio": {
+    "fps": 3,
+    "calls": 62,
+    "triangles": 46284,
+    "textures": 7,
+    "geometries": 26,
+    "dpr": 1,
+    "heapMB": 13,
+    "low": false,
+    "zone": -1,
+    "speed": 0
+  },
+  "world": {
+    "fps": 1,
+    "calls": 46,
+    "triangles": 42526,
+    "textures": 5,
+    "geometries": 36,
+    "dpr": 1,
+    "heapMB": 33,
+    "low": true,
+    "zone": -1,
+    "speed": 8.7
+  }
+}

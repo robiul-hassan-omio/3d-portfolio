@@ -1,0 +1,29 @@
+{
+  "tag": "M8",
+  "initialJS": 136762,
+  "jsRequested": 510862,
+  "studio": {
+    "fps": 75,
+    "calls": 64,
+    "triangles": 47004,
+    "textures": 7,
+    "geometries": 26,
+    "dpr": 1,
+    "heapMB": 14,
+    "low": false,
+    "zone": -1,
+    "speed": 0
+  },
+  "world": {
+    "fps": 75,
+    "calls": 45,
+    "triangles": 42486,
+    "textures": 7,
+    "geometries": 52,
+    "dpr": 1,
+    "heapMB": 34,
+    "low": false,
+    "zone": -1,
+    "speed": 6.6
+  }
+}

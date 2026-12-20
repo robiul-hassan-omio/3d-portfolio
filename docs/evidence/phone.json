@@ -1,0 +1,26 @@
+{
+  "studio": {
+    "fps": 75,
+    "calls": 33,
+    "triangles": 23166,
+    "textures": 7,
+    "geometries": 26,
+    "dpr": 1,
+    "heapMB": 17,
+    "low": true,
+    "zone": -1,
+    "speed": 0
+  },
+  "world": {
+    "fps": 75,
+    "calls": 70,
+    "triangles": 46520,
+    "textures": 12,
+    "geometries": 72,
+    "dpr": 1,
+    "heapMB": 27,
+    "low": true,
+    "zone": 3,
+    "speed": 0
+  }
+}

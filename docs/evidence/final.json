@@ -1,0 +1,29 @@
+{
+  "tag": "final",
+  "initialJS": 137368,
+  "jsRequested": 511917,
+  "studio": {
+    "fps": 75,
+    "calls": 64,
+    "triangles": 47444,
+    "textures": 7,
+    "geometries": 26,
+    "dpr": 1,
+    "heapMB": 16,
+    "low": false,
+    "zone": -1,
+    "speed": 0
+  },
+  "world": {
+    "fps": 69,
+    "calls": 46,
+    "triangles": 42542,
+    "textures": 5,
+    "geometries": 36,
+    "dpr": 1,
+    "heapMB": 37,
+    "low": false,
+    "zone": -1,
+    "speed": 6.6
+  }
+}

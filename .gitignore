@@ -1,0 +1,17 @@
+node_modules/
+.next/
+.env*
+!.env.example
+.vercel/
+test-results/
+playwright-report/
+.lighthouseci/
+*.tsbuildinfo
+*.log
+supabase/.temp/
+
+
+assets/f100/comparisons/
+docs/evidence/10.png
+assets/f100/previews/*comparison.png
+assets/f100/previews/exhaust-timing.png
