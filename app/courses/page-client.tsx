@@ -6,11 +6,19 @@ import type { Item } from "@/lib/defaults";
 import "../admin/panel.css";
 export function MemberAccess({ login = false }: { login?: boolean }) {
   const [join, joining] = useState(false),
+    [link, viaLink] = useState(false),
+    [providers, available] = useState<Record<string, boolean>>({}),
     [items, load] = useState<Item[] | null>(null),
     [status, msg] = useState(""),
     [busy, wait] = useState(false);
   useEffect(() => {
     if (!client) return;
+    fetch(process.env.NEXT_PUBLIC_SUPABASE_URL + "/auth/v1/settings", {
+      headers: { apikey: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY! },
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((settings) => available(settings?.external || {}))
+      .catch(() => {});
     const { data } = client.auth.onAuthStateChange((_event, session) => {
       if (!session) {
         load(null);
@@ -38,7 +46,17 @@ export function MemberAccess({ login = false }: { login?: boolean }) {
       email = String(form.get("email")),
       password = String(form.get("password"));
     try {
-      if (join) {
+      if (link) {
+        const r = await client.auth.signInWithOtp({
+          email,
+          options: {
+            shouldCreateUser: false,
+            emailRedirectTo: location.origin + "/courses",
+          },
+        });
+        if (r.error) throw r.error;
+        msg("Check your inbox. Open the sign-in link in this browser.");
+      } else if (join) {
         const r = await client.auth.signUp({
           email,
           password,
@@ -111,24 +129,43 @@ export function MemberAccess({ login = false }: { login?: boolean }) {
                   required
                 />
               </label>
-              <label>
-                Password
-                <input
-                  type="password"
-                  name="password"
-                  autoComplete={join ? "new-password" : "current-password"}
-                  required
-                  minLength={join ? 12 : 1}
-                />
-              </label>
+              {!link && (
+                <label>
+                  Password
+                  <input
+                    type="password"
+                    name="password"
+                    autoComplete={join ? "new-password" : "current-password"}
+                    required
+                    minLength={join ? 12 : 1}
+                  />
+                </label>
+              )}
               <Button type="submit">
-                {join ? "Create account" : "Sign in with email"}
+                {join
+                  ? "Create account"
+                  : link
+                    ? "Email me a sign-in link"
+                    : "Sign in with password"}
               </Button>
+              {!join && (
+                <button
+                  type="button"
+                  className="access-link"
+                  onClick={() => {
+                    viaLink(!link);
+                    msg("");
+                  }}
+                >
+                  {link ? "Use my password" : "Use an email link instead"}
+                </button>
+              )}
               <button
                 type="button"
                 className="access-link"
                 onClick={() => {
                   joining(!join);
+                  viaLink(false);
                   msg("");
                 }}
               >
@@ -138,6 +175,7 @@ export function MemberAccess({ login = false }: { login?: boolean }) {
               {(["google", "github", "facebook"] as const).map((provider) => (
                 <Button
                   key={provider}
+                  disabled={!providers[provider]}
                   type="button"
                   variant="outline"
                   onClick={async () => {
@@ -161,13 +199,14 @@ export function MemberAccess({ login = false }: { login?: boolean }) {
                     : provider === "google"
                       ? "Google"
                       : "Facebook"}
+                  {!providers[provider] && " · unavailable"}
                 </Button>
               ))}
             </fieldset>
             <a href="/work">Explore projects ↗</a>
           </>
         )}
-        {status && <p role="status">{status}</p>}{" "}
+        {status && <p role="status">{status}</p>}
         <a href="/admin">Admin sign in ↗</a>
       </form>
     </main>

@@ -188,6 +188,7 @@ export default function Admin() {
                     type="password"
                     name="password"
                     minLength={joining ? 12 : 1}
+                    placeholder={joining ? "At least 12 characters" : undefined}
                     autoComplete={joining ? "new-password" : "current-password"}
                     required
                   />

@@ -1,6 +1,19 @@
 import { test, expect } from "@playwright/test";
 import { gzipSync } from "node:zlib";
 import fs from "node:fs";
+// Cloud runners without hardware acceleration can take multiple seconds per frame.
+const budget = (ms: number) => (process.env.CI ? ms * 4 : ms);
+test.beforeEach(async ({ page }) => {
+  if (!process.env.CI) return;
+  page.on("pageerror", (e) => console.error(e.message));
+  // Exercise the shipped low tier on a software GPU. Keep all content intact.
+  await page.route("**/api/site", async (route) => {
+    const response = await route.fetch();
+    const json = await response.json();
+    json.config.tier = "low";
+    await route.fulfill({ response, json });
+  });
+});
 test("portfolio", async ({ page }) => {
   const tag = process.env.PASS || "final",
     base = "docs/evidence/" + tag;
@@ -34,7 +47,9 @@ test("portfolio", async ({ page }) => {
     [...document.scripts].map((s) => s.src),
   );
   if (tag !== "M0") {
-    await page.waitForSelector("canvas[data-engine]", { timeout: 30000 });
+    await page.waitForSelector("canvas[data-engine]", {
+      timeout: budget(30000),
+    });
     await page.waitForFunction(() => document.body.dataset.title === "ready");
     await page.waitForTimeout(1550);
   }
@@ -70,7 +85,7 @@ test("portfolio", async ({ page }) => {
     await page.getByRole("button", { name: "Enter world" }).click();
     await page.waitForSelector(".curtain", {
       state: "detached",
-      timeout: 45000,
+      timeout: budget(45000),
     });
     await page.waitForTimeout(1300);
     await page.screenshot({ path: base + "-park.png" });
@@ -78,7 +93,7 @@ test("portfolio", async ({ page }) => {
     await page.waitForFunction(
       () => Math.abs(Reflect.get(window, "driveStats").speed) > 1,
       undefined,
-      { timeout: 15000 },
+      { timeout: budget(15000) },
     );
     await page.keyboard.up("w");
     data.world = await stats();
@@ -108,7 +123,7 @@ test("portfolio", async ({ page }) => {
     }
     if (["M3", "M9", "final"].includes(tag)) {
       await page.getByText("Auto tour", { exact: true }).first().click();
-      await page.waitForSelector("article.sign", { timeout: 55000 });
+      await page.waitForSelector("article.sign", { timeout: budget(55000) });
       await expect(page.locator("article.sign h2")).toHaveText("Harvest Gold");
       await page.waitForTimeout(1100);
       await page.screenshot({ path: base + "-project.png" });
@@ -117,9 +132,9 @@ test("portfolio", async ({ page }) => {
         .getByRole("button", { name: "Skills", exact: true })
         .first()
         .click();
-      await page.waitForSelector("article.sign", { timeout: 55000 });
+      await page.waitForSelector("article.sign", { timeout: budget(55000) });
       await expect(page.locator("article.sign h2")).toHaveText("Skill drop", {
-        timeout: 35000,
+        timeout: budget(35000),
       });
       await page.waitForTimeout(3200);
       await page.screenshot({ path: base + "-skills.png" });
@@ -156,9 +171,9 @@ test("admin is closed without a session and local preview can undo", async ({
   await page.goto("/admin");
   const b = page.getByText("Try local editor");
   if (
-    (await b.isVisible({ timeout: 2000 })) ||
+    (await b.isVisible({ timeout: budget(2000) })) ||
     (await b
-      .waitFor({ timeout: 4000 })
+      .waitFor({ timeout: budget(4000) })
       .then(() => true)
       .catch(() => false))
   ) {
@@ -236,7 +251,7 @@ test("phone viewport, quick entry and manual safety", async ({ page }) => {
   await page.getByLabel("Menu", { exact: true }).click();
   await expect(page.getByText("Safe effects", { exact: false })).toBeDisabled();
   await page.getByText("Skills", { exact: true }).last().click();
-  await page.waitForSelector("article.sign", { timeout: 45000 });
+  await page.waitForSelector("article.sign", { timeout: budget(45000) });
   await page.waitForTimeout(2000);
   await expect(page.getByText("Skill drop")).toBeVisible();
   const result = {
@@ -256,13 +271,13 @@ test("complete automatic itinerary", async ({ page }) => {
     "Skill drop",
   ]) {
     await expect(page.locator("article.sign h2")).toHaveText(heading, {
-      timeout: 30000,
+      timeout: budget(30000),
     });
     await page.waitForTimeout(800);
   }
   await expect(
     page.getByText("Auto tour", { exact: true }).first(),
-  ).toBeVisible({ timeout: 14000 });
+  ).toBeVisible({ timeout: budget(14000) });
 });
 test("studio orbit, scroll and truck pointer input", async ({ page }) => {
   await page.goto("/");
@@ -275,7 +290,7 @@ test("studio orbit, scroll and truck pointer input", async ({ page }) => {
   await page.mouse.click(679, 474, { button: "right" });
   await expect(
     page.getByText("Auto tour", { exact: true }).first(),
-  ).toBeVisible({ timeout: 25000 });
+  ).toBeVisible({ timeout: budget(25000) });
 });
 test("visitor sign-in options and closed owner setup without server credentials", async ({
   page,
