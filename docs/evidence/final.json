@@ -1,7 +1,7 @@
 {
   "tag": "final",
-  "initialJS": 137368,
-  "jsRequested": 511917,
+  "initialJS": 137326,
+  "jsRequested": 512131,
   "studio": {
     "fps": 75,
     "calls": 64,
@@ -21,7 +21,7 @@
     "textures": 5,
     "geometries": 36,
     "dpr": 1,
-    "heapMB": 37,
+    "heapMB": 34,
     "low": false,
     "zone": -1,
     "speed": 6.6

@@ -1,24 +1,26 @@
 # Browser performance · December 20, 2026
 
-[Capture gallery](evidence/index.html) · [Desktop](evidence/final.json) · [Low tier](evidence/phone.json) · [Resource sizes](evidence/requests.json) · [Lighthouse](evidence/lighthouse.json)
+[Capture gallery](evidence/index.html) · [Desktop](evidence/final.json) · [Low tier](evidence/phone.json) · [Resource sizes](evidence/production-requests.json) · [Lighthouse](evidence/lighthouse.json)
 
 ## Release samples
 
+[Production measurements](evidence/production.json) span seven readings in the showroom and seven through the first tour stop, spaced 790 ms apart. A separate local pass came in below the target. We did not isolate the cause of the lower readings.
+
 | Budget | Observation | Assessment |
 |---|---|---|
-| Initial JS ≤150 KB gzip | 137,368 bytes on the home route before 3D | Within budget |
+| Initial JS ≤150 KB gzip | 137,326 bytes on the home route before 3D | Within budget |
 | Truck ≤1.5 MB | 314,008 bytes, meshopt, 23,110 triangles | Within size budget. Original model retained by request |
-| Initial 3D assets ≤5 MB | Single GLB, 314,008 bytes. All 23 resource bodies through showroom interaction total 2,351,572 bytes decoded | Within budget |
-| Desktop ≥60 FPS | 75 in the showroom and 69 while driving | Passed in these samples |
-| Desktop ≤150 calls and ≤300k triangles | 64 calls / 47,444 triangles in the showroom and 46 / 42,542 driving | Passed in these samples |
-| Low tier ≤80 calls and ≤100k triangles | 33 / 23,166 in the showroom and 70 / 46,520 at the skills pump | Passed in desktop emulation |
+| Initial 3D assets ≤5 MB | Single GLB, 314,008 bytes. All 24 resource bodies through showroom interaction total 2,355,141 bytes decoded | Within budget |
+| Desktop ≥60 FPS | Hosted 68–75 in both scenes. Latest local 75 / 69, earlier 35 / 42 | Variable across runs |
+| Desktop ≤150 calls and ≤300k triangles | Hosted peaks 64 calls / 47,484 triangles in the showroom and 47 / 48,508 driving | Passed in these samples |
+| Low tier ≤80 calls and ≤100k triangles | 33 / 23,166 in the showroom and 70 / 46,500 at the skills pump | Passed in desktop emulation |
 | Low tier ≥30 FPS on a 2 GB phone | 75 in both narrow viewport samples on desktop hardware | Physical test outstanding |
-| GPU memory around 300 MB | No reliable total available. Desktop JS heap samples were 16 MB and 37 MB | Unverified |
+| GPU memory around 300 MB | No reliable total available. Desktop JS heap samples were 16 MB and 34 MB | Unverified |
 | Textures ≤1024 px or 512 on low tier | Title maps capped at 1024 or 512. Procedural materials and textureless truck | Owner uploads need separate review. No KTX2 texture assets supplied |
 
 Playwright ran the production build in headless Chrome on Windows at 1360 × 820, using the PC's AMD Radeon graphics. The low-tier test used a 390 × 844 viewport with reduced motion. The renderer samples over approximately 0.7 s. A single frame count can vary with particles, quality, speed, view and reflection. These are snapshots, not worst-case or sustained results.
 
-The test gzips each JavaScript response and totals scripts present at initial navigation separately from all requested JS by the showroom capture. The latter reached 511,917 bytes. The earlier recorded drive measured 705,824 encoded resource bytes by the showroom and 1,557,338 through the skills stop, including the earlier requests. Resource Timing counts subresource bodies, excluding the main document, headers and runtime allocations. HTML, JS and GLB sizes should not be added to those totals a second time.
+The test gzips each JavaScript response and totals scripts present at initial navigation separately from all requested JS by the showroom capture. The latter reached 512,131 bytes. The hosted drive measured 721,585 encoded resource bytes by the showroom and 1,545,098 through the skills stop, including the earlier requests. Resource Timing counts subresource bodies, excluding the main document, headers and runtime allocations. HTML, JS and GLB sizes should not be added to those totals a second time.
 
 ## Milestone history
 
@@ -36,8 +38,8 @@ Scene columns show **FPS / calls / triangles / JavaScript heap MB**. The two JS 
 | [M7](evidence/M7.json) | 136733 | 510828 | 75 / 64 / 47484 / 16 | 75 / 45 / 42486 / 30 |
 | [M8](evidence/M8.json) | 136762 | 510862 | 75 / 64 / 47004 / 14 | 75 / 45 / 42486 / 34 |
 | [M9](evidence/M9.json) | 136807 | 511021 | 75 / 64 / 47444 / 17 | 69 / 45 / 42486 / 29 |
-| [final](evidence/final.json) | 137368 | 511917 | 75 / 64 / 47444 / 16 | 69 / 46 / 42542 / 37 |
-| [phone](evidence/phone.json) | — | — | 75 / 33 / 23166 / 17 | 75 / 70 / 46520 / 27 |
+| [final](evidence/final.json) | 137326 | 512131 | 75 / 64 / 47444 / 16 | 69 / 46 / 42542 / 34 |
+| [phone](evidence/phone.json) | — | — | 75 / 32 / 23146 / 18 | 75 / 70 / 46520 / 26 |
 
 ## Lighthouse mobile
 

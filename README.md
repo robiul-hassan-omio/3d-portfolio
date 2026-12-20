@@ -4,7 +4,9 @@
 
 An interactive portfolio for **Robiul Hassan Omio**. Rotate the original gold F-100, choose a finish, scroll the showroom, then enter a drivable desert circuit. Visit the four stops, play the sound sketch or inspect the original truck parts.
 
-[Offline gallery](docs/evidence/index.html) · [Showroom](docs/evidence/final.png) · [Driving](docs/evidence/final-park.png) · [Mobile](docs/evidence/arrival.png) · [Editor](docs/evidence/admin.png)
+Music starts when the showroom finishes loading. If the browser pauses audio, tap, click or press a key to begin. Press M or use the sound control to mute. The site remembers your choice.
+
+[Watch the live walkthrough with music](docs/evidence/walkthrough.mp4) · [Offline gallery](docs/evidence/index.html) · [Showroom](docs/evidence/final.png) · [Driving](docs/evidence/final-park.png) · [Mobile](docs/evidence/arrival.png) · [Local editor](docs/evidence/admin.png) · [Login](docs/evidence/live-login.png) · [First owner](docs/evidence/owner-form.png)
 
 ## Start locally
 

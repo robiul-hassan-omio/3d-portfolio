@@ -1,6 +1,6 @@
 # Build journal · December 20, 2026
 
-The local production gate passed after the chase camera and login changes. [Gallery](evidence/index.html) · [Performance](PERFORMANCE.md) · [Requirement ledger](TRACEABILITY.md) · [Release checklist](OWNER-TODO.md)
+The local production gate passed after the chase camera, login and music changes. [Gallery](evidence/index.html) · [Performance](PERFORMANCE.md) · [Requirement ledger](TRACEABILITY.md) · [Release checklist](OWNER-TODO.md)
 
 ## Milestones
 
@@ -22,17 +22,17 @@ Each milestone passed its then-current local checks for lint, strict types, unit
 
 ## Final verification
 
-- Eight Vitest checks and eight Playwright tests passed. The isolated SQL test covered the migration, first-owner claim, publication and table access. ESLint, strict TypeScript and the production build passed.
+- Eight Vitest checks and ten Playwright tests passed. The isolated SQL test covered the migration, first-owner claim, publication and table access. ESLint, strict TypeScript and the production build passed.
 - Chrome drove the complete automatic itinerary, tested sound state and guide, mobile UI, local editor undo and draft, public pages, the original garage ignition, guest API behavior, scroll and pointer input. The revised hose is visible in the [project capture](evidence/final-project.png). The resource sample includes a separate drive from entry to skills.
 - The preserved model passed the name and meshopt checks in scripts/asset.mjs. The 23,110 triangles follow the owner's reuse request. The alternate 20,000 target was superseded.
 
-## Remaining scope
+## Hosted release and remaining scope
 
+- The [recorded drive](evidence/walkthrough.mp4) includes the default soundtrack. Two browser tests measured actual audio output and checked saved mute on the local build and on the live site. One simulated a browser requiring a gesture. The previous GitHub Actions run passed including Lighthouse before this music update.
 - The public Vercel deployment is https://3d-portfolio-sand-beta.vercel.app. The direct drive route reached Harvest Gold four times in four fresh live page loads. The camera now reads the interpolated chassis, ignores unmounted colliders and avoids nearby props. Continuous idle vibration is disabled on the site. The garage retains the authored clips.
-- Supabase account access, provider credentials, TOTP, uploads, publishing and analytics still need live verification. The public repository omits private comparison images and credentials.
+- Applied the migration to a new Supabase project. Seven tables have RLS. Auth uses exact production redirects, email confirmation and TOTP. Production checks verified the owner signup form, password and email-link options and HTTP 403 on unauthenticated admin and course requests. No owner claim was submitted. Actual email delivery, OAuth, TOTP, uploads, publishing and analytics still need owner testing. Vercel's GitHub connection was denied, so updates currently use the CLI. The public repository omits private comparison images and credentials.
 - Example projects, contact details, lesson content, biography and audio or artwork choices need the owner's review. The contact page copies a draft until a real address is configured.
 - A real 2 GB phone, GPU allocation measurements, long sessions, speaker tuning and manual accessibility review are still outstanding.
 - The [decisions](DECISIONS.md) explain procedural effects, timeline and sprite choices. Controls stay visible after entry. The scene transition fades through black. Cards use scroll thresholds. Model placement follows slots and some timing and art constants remain in source. See [all 266 rows](TRACEABILITY.md) for individual limits.
 
 For a future run, start from [Windows setup](SETUP.md), run `pnpm.cmd gate final` and `pnpm.cmd exec lhci autorun`, then update the handoff measurements after reviewing the captures.
-

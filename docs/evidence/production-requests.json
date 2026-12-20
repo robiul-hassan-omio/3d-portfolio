@@ -1,0 +1,26 @@
+{
+  "showroom": {
+    "bytes": 721585,
+    "decoded": 2355141,
+    "requests": 24,
+    "models": [
+      {
+        "name": "/f100.glb",
+        "bytes": 93285,
+        "decoded": 314008
+      }
+    ]
+  },
+  "throughSkills": {
+    "bytes": 1545098,
+    "decoded": 4677996,
+    "requests": 30,
+    "models": [
+      {
+        "name": "/f100.glb",
+        "bytes": 93285,
+        "decoded": 314008
+      }
+    ]
+  }
+}

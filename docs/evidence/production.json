@@ -1,0 +1,174 @@
+{
+  "studio": [
+    {
+      "fps": 68,
+      "calls": 49,
+      "triangles": 38736,
+      "textures": 6,
+      "geometries": 25,
+      "dpr": 1,
+      "heapMB": 14,
+      "low": false,
+      "zone": -1,
+      "speed": 0
+    },
+    {
+      "fps": 69,
+      "calls": 62,
+      "triangles": 46284,
+      "textures": 7,
+      "geometries": 26,
+      "dpr": 1,
+      "heapMB": 13,
+      "low": false,
+      "zone": -1,
+      "speed": 0
+    },
+    {
+      "fps": 75,
+      "calls": 64,
+      "triangles": 46444,
+      "textures": 7,
+      "geometries": 26,
+      "dpr": 1,
+      "heapMB": 13,
+      "low": false,
+      "zone": -1,
+      "speed": 0
+    },
+    {
+      "fps": 75,
+      "calls": 64,
+      "triangles": 46964,
+      "textures": 7,
+      "geometries": 26,
+      "dpr": 1,
+      "heapMB": 13,
+      "low": false,
+      "zone": -1,
+      "speed": 0
+    },
+    {
+      "fps": 75,
+      "calls": 64,
+      "triangles": 47444,
+      "textures": 7,
+      "geometries": 26,
+      "dpr": 1,
+      "heapMB": 16,
+      "low": false,
+      "zone": -1,
+      "speed": 0
+    },
+    {
+      "fps": 75,
+      "calls": 64,
+      "triangles": 47484,
+      "textures": 7,
+      "geometries": 26,
+      "dpr": 1,
+      "heapMB": 15,
+      "low": false,
+      "zone": -1,
+      "speed": 0
+    },
+    {
+      "fps": 75,
+      "calls": 64,
+      "triangles": 47484,
+      "textures": 7,
+      "geometries": 26,
+      "dpr": 1,
+      "heapMB": 14,
+      "low": false,
+      "zone": -1,
+      "speed": 0
+    }
+  ],
+  "world": [
+    {
+      "fps": 68,
+      "calls": 46,
+      "triangles": 42542,
+      "textures": 5,
+      "geometries": 36,
+      "dpr": 1,
+      "heapMB": 36,
+      "low": false,
+      "zone": -1,
+      "speed": 2.5
+    },
+    {
+      "fps": 75,
+      "calls": 46,
+      "triangles": 42542,
+      "textures": 5,
+      "geometries": 36,
+      "dpr": 1,
+      "heapMB": 35,
+      "low": false,
+      "zone": -1,
+      "speed": 8.4
+    },
+    {
+      "fps": 75,
+      "calls": 39,
+      "triangles": 41630,
+      "textures": 5,
+      "geometries": 36,
+      "dpr": 1,
+      "heapMB": 33,
+      "low": false,
+      "zone": -1,
+      "speed": 10.2
+    },
+    {
+      "fps": 75,
+      "calls": 34,
+      "triangles": 41310,
+      "textures": 5,
+      "geometries": 36,
+      "dpr": 1,
+      "heapMB": 36,
+      "low": false,
+      "zone": 0,
+      "speed": 3.1
+    },
+    {
+      "fps": 69,
+      "calls": 47,
+      "triangles": 48468,
+      "textures": 5,
+      "geometries": 37,
+      "dpr": 1,
+      "heapMB": 35,
+      "low": false,
+      "zone": 0,
+      "speed": 0
+    },
+    {
+      "fps": 75,
+      "calls": 47,
+      "triangles": 48488,
+      "textures": 5,
+      "geometries": 37,
+      "dpr": 1,
+      "heapMB": 34,
+      "low": false,
+      "zone": 0,
+      "speed": 0
+    },
+    {
+      "fps": 75,
+      "calls": 47,
+      "triangles": 48508,
+      "textures": 5,
+      "geometries": 37,
+      "dpr": 1,
+      "heapMB": 25,
+      "low": false,
+      "zone": 0,
+      "speed": 0
+    }
+  ]
+}

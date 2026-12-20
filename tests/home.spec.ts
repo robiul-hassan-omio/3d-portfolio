@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, chromium } from "@playwright/test";
 import { gzipSync } from "node:zlib";
 import fs from "node:fs";
 // Cloud runners without hardware acceleration can take multiple seconds per frame.
@@ -318,3 +318,92 @@ test("visitor sign-in options and closed owner setup without server credentials"
   if (!setup.open)
     await expect(page.getByText("Set up the first admin")).toHaveCount(0);
 });
+for (const allowed of [true, false]) {
+  test.describe(
+    allowed ? "Autoplay allowed" : "Simulated gesture restriction",
+    () => {
+      test("music follows loading, browser policy and saved mute", async ({
+        baseURL,
+        channel,
+      }) => {
+        const browser = await chromium.launch({
+          channel,
+          args: [
+            ...(process.env.CI
+              ? ["--use-angle=swiftshader", "--enable-webgl"]
+              : []),
+            "--autoplay-policy=" +
+              (allowed
+                ? "no-user-gesture-required"
+                : "document-user-activation-required"),
+          ],
+        });
+        try {
+          const page = await browser.newPage({
+            baseURL: process.env.AUDIO_TEST_URL || baseURL,
+            viewport: { width: 1360, height: 820 },
+          });
+          await page.addInitScript((allow: boolean) => {
+            // Headless Chrome sometimes permits autoplay even with a strict
+            // policy. Hold the real Web Audio graph suspended until input.
+            let interacted = allow;
+            if (!allow) {
+              window.addEventListener(
+                "pointerdown",
+                (e) => {
+                  if (e.isTrusted) interacted = true;
+                },
+                { capture: true },
+              );
+              const resume = AudioContext.prototype.resume;
+              AudioContext.prototype.resume = function () {
+                return interacted ? resume.call(this) : this.suspend();
+              };
+            }
+            const original = AudioContext.prototype.createGain;
+            AudioContext.prototype.createGain = function () {
+              const node = original.call(this);
+              if (!Reflect.has(window, "hasMusic")) {
+                if (!interacted) void this.suspend();
+                const probe = this.createAnalyser();
+                node.connect(probe);
+                const samples = new Float32Array(probe.fftSize);
+                Reflect.set(window, "hasMusic", () => {
+                  probe.getFloatTimeDomainData(samples);
+                  return (
+                    this.state === "running" &&
+                    samples.some((n) => Math.abs(n) > 0.0008)
+                  );
+                });
+              }
+              return node;
+            };
+          }, allowed);
+          await page.goto("/");
+          const toggle = page.getByTitle("Toggle sound (M)");
+          await page.waitForFunction(
+            () => document.body.dataset.title === "ready",
+          );
+          if (!allowed) {
+            await expect(toggle).toHaveAttribute("aria-pressed", "false");
+            await page.getByLabel("Rotate right").click();
+          }
+          await expect(toggle).toHaveAttribute("aria-pressed", "true");
+          await page.waitForFunction(() => Reflect.get(window, "hasMusic")?.());
+          await page.keyboard.press("m");
+          await expect(toggle).toHaveAttribute("aria-pressed", "false");
+          await page.reload();
+          await page.waitForFunction(
+            () => document.body.dataset.title === "ready",
+          );
+          await page.getByLabel("Rotate right").click();
+          await expect(toggle).toHaveAttribute("aria-pressed", "false");
+          await toggle.click();
+          await expect(toggle).toHaveAttribute("aria-pressed", "true");
+        } finally {
+          await browser.close();
+        }
+      });
+    },
+  );
+}

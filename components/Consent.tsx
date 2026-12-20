@@ -5,7 +5,7 @@ export default function Consent() {
   useEffect(() => {
     if (
       location.search.includes("preview") ||
-      location.pathname.startsWith("/admin") ||
+      ["/admin", "/login", "/courses"].includes(location.pathname) ||
       !process.env.NEXT_PUBLIC_SUPABASE_URL
     )
       return;
@@ -76,12 +76,12 @@ export default function Consent() {
     window.dispatchEvent(new Event("consent"));
   }
   return ask ? (
-    <div className="fixed z-30 bottom-5 right-5 max-w-xs bg-neutral-900 rounded-lg p-4 text-sm shadow-xl">
-      Allow optional usage and performance statistics?{" "}
+    <div className="usage-choice" role="region" aria-label="Optional analytics">
+      <span>Usage analytics?</span>
       <a href="/privacy" className="underline">
         Details
       </a>
-      <div className="flex justify-between mt-3">
+      <div className="flex gap-4">
         <button onClick={() => choose("no")}>Decline</button>
         <button className="text-orange-300" onClick={() => choose("yes")}>
           Allow

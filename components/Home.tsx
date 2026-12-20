@@ -28,7 +28,11 @@ export default function Home({ unlocked }: { unlocked?: AudioContext }) {
   const [site, setSite] = useState(initial),
     [phase, setPhase] = useState<"studio" | "world">("studio"),
     [ready, readySet] = useState(false),
-    [muted, mute] = useState(!unlocked),
+    [muted, mute] = useState(
+      () =>
+        localStorage.muted === "true" || location.search.includes("preview"),
+    ),
+    [playing, playback] = useState(false),
     [menu, setMenu] = useState(false),
     [safe, setSafe] = useState(true),
     [reduced, setReduced] = useState(false),
@@ -38,7 +42,13 @@ export default function Home({ unlocked }: { unlocked?: AudioContext }) {
     [failure, fail] = useState(false);
   const live = useRef(site.config);
   live.current = site.config;
-  useEffect(() => soundSystem(() => live.current, unlocked), [unlocked]);
+  useEffect(
+    () => soundSystem(() => live.current, unlocked, playback),
+    [unlocked],
+  );
+  useEffect(() => {
+    if (ready && !cover && !failure && !muted) heard("enter");
+  }, [ready, cover, failure, muted]);
   const transition = useRef(false),
     deck = useRef<HTMLDivElement>(null),
     home = phase === "studio",
@@ -137,7 +147,6 @@ export default function Home({ unlocked }: { unlocked?: AudioContext }) {
   }
   function drive(goal = -1, tour = false) {
     if (transition.current || failure) return;
-    if (muted && localStorage.muted !== "true") audio(true);
     setMenu(false);
     if (!home) {
       input.goal = goal;
@@ -174,7 +183,7 @@ export default function Home({ unlocked }: { unlocked?: AudioContext }) {
   useEffect(() => {
     function k(e: KeyboardEvent) {
       if (e.repeat) return;
-      if (e.key.toLowerCase() === "m") audio(muted);
+      if (e.key.toLowerCase() === "m") audio(!playing);
       if (e.key === "Escape") {
         setMenu(false);
         if (!home && input.reading) input.reading = false;
@@ -182,7 +191,7 @@ export default function Home({ unlocked }: { unlocked?: AudioContext }) {
     }
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
-  }, [home, muted]);
+  }, [home, playing]);
   const swatches = Array.from(
     new Set([cfg.paint, "#be3424", "#416e70", "#ede5d4"]),
   );
@@ -253,12 +262,15 @@ export default function Home({ unlocked }: { unlocked?: AudioContext }) {
           </nav>
           <div className="tools">
             <button
-              aria-pressed={!muted}
+              data-audio-toggle
+              aria-pressed={playing}
               title="Toggle sound (M)"
-              onClick={() => audio(muted)}
+              onClick={() => audio(!playing)}
             >
-              {muted ? <VolumeX size={17} /> : <AudioLines size={17} />}
-              <span>Sound {muted ? "off" : "on"}</span>
+              {!playing ? <VolumeX size={17} /> : <AudioLines size={17} />}
+              <span>
+                {playing ? "Sound on" : muted ? "Sound off" : "Play music"}
+              </span>
             </button>
             <button
               className="menu"

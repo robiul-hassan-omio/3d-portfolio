@@ -121,3 +121,52 @@ a:focus-visible {
     display: none;
   }
 }
+.usage-choice {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 18px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  white-space: nowrap;
+  padding: 0 15px;
+  border-radius: 22px;
+  border: 1px solid #fff2;
+  background: #141519f5;
+  color: #f8f5ed;
+  font-size: 13px;
+}
+.usage-choice button,
+.usage-choice a {
+  padding: 10px 0;
+}
+.usage-choice a {
+  color: #c3c3cc;
+}
+body:has(.studio) .usage-choice {
+  bottom: auto;
+  top: calc(16.8% - 16px);
+}
+body:has(.usage-choice) .studio .locator {
+  visibility: hidden;
+}
+body:has(.world, .arrival, .sheet, .loading, .fly) .usage-choice {
+  display: none;
+}
+@media (max-width: 480px) {
+  .usage-choice {
+    gap: 10px;
+    font-size: 12px;
+    padding: 0 10px;
+  }
+}
+@media (max-height: 540px) {
+  body:has(.studio) .usage-choice {
+    display: none;
+  }
+  body:has(.usage-choice) .studio .locator {
+    visibility: visible;
+  }
+}

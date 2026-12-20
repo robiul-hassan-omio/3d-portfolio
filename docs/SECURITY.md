@@ -6,6 +6,10 @@ The migration runs on an isolated PostgreSQL engine (PGlite) with Supabase's aut
 
 Playwright requests to the admin and lesson APIs without credentials do not yield data. Without Supabase keys the endpoints return unavailable before reaching Auth. This does not test a hosted MFA challenge. The local form on loopback is a sandbox with no publishing rights or service-role bypass. The viewer uses a public, course-filtered snapshot. /api/courses checks the user and email confirmation. Public Storage URLs are public even when linked from a lesson.
 
+## Hosted checks
+
+The fresh Singapore project had seven drive tables with RLS, zero owner claims at handoff and no warnings from the Supabase security advisor. The deployed setup flag returned true and the first owner form rendered. Anonymous POST requests to /api/admin and /api/courses returned 403. The owner must complete email confirmation, authenticator enrollment and the one-time claim. No admin identity was created during testing.
+
 ## Server controls
 
 - Email/password authentication and TOTP enrollment use the Supabase browser client. The server checks the user with Auth, verifies the token's assurance and methods, and resolves authority from drive_roles. Never use editable profile metadata for access. Owner claims need the server-only token plus a verified account. Owners can grant or revoke editor permissions. Editors can modify drafts and upload public assets. Publishing requires owner status.

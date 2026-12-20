@@ -1,6 +1,10 @@
 import { input as io } from "./control";
 import type { SiteConfig } from "./defaults";
-export function soundSystem(config: () => SiteConfig, unlocked?: AudioContext) {
+export function soundSystem(
+  config: () => SiteConfig,
+  unlocked?: AudioContext,
+  report?: (playing: boolean) => void,
+) {
   let ac: AudioContext | undefined,
     main: GainNode,
     bed: GainNode,
@@ -79,7 +83,7 @@ export function soundSystem(config: () => SiteConfig, unlocked?: AudioContext) {
     return env;
   }
   function tick() {
-    if (!ac || muted || document.hidden) return;
+    if (!ac || ac.state !== "running" || muted || document.hidden) return;
     const a = ac,
       c = config(),
       now = a.currentTime,
@@ -154,9 +158,15 @@ export function soundSystem(config: () => SiteConfig, unlocked?: AudioContext) {
       beat++;
     }
   }
+  function syncPlayback() {
+    report?.(!!ac && ac.state === "running" && !muted && !document.hidden);
+    tick();
+  }
   function start() {
+    if (!window.AudioContext) return;
     if (!ac) {
       ac = unlocked ?? new AudioContext();
+      ac.onstatechange = syncPlayback;
       main = gain(0, ac.destination);
       bed = gain(0.1, main);
       engine = gain(0, main);
@@ -183,9 +193,11 @@ export function soundSystem(config: () => SiteConfig, unlocked?: AudioContext) {
       timer = window.setInterval(tick, 50);
     }
     muted = false;
-    ac.resume().catch(() => {});
-    track?.play().catch(() => {});
-    tick();
+    if (!document.hidden) {
+      if (ac.state !== "running") void ac.resume().catch(() => {});
+      track?.play().catch(() => {});
+    }
+    syncPlayback();
   }
   function receive(e: Event) {
     const { sound, value: v } = (e as CustomEvent).detail;
@@ -196,6 +208,7 @@ export function soundSystem(config: () => SiteConfig, unlocked?: AudioContext) {
     if (!ac) return;
     if (sound === "mute") {
       muted = true;
+      report?.(false);
       track?.pause();
       ac.suspend().catch(() => {});
       return;
@@ -248,14 +261,28 @@ export function soundSystem(config: () => SiteConfig, unlocked?: AudioContext) {
       track?.play().catch(() => {});
     }
   }
-  if (unlocked) start();
+  // Some browsers suspend Web Audio until a trusted input. Only resume
+  // after loading has requested music and the user hasn't muted it.
+  function resumeOnGesture(e: Event) {
+    if (!ac || muted || ac.state === "running" || document.hidden) return;
+    if (e.target instanceof Element && e.target.closest("[data-audio-toggle]"))
+      return;
+    if (e instanceof KeyboardEvent && e.key.toLowerCase() === "m") return;
+    start();
+  }
+  const gestures = ["pointerdown", "pointerup", "keydown", "touchend", "click"];
+  gestures.forEach((k) => window.addEventListener(k, resumeOnGesture, true));
   window.addEventListener("sound", receive);
   document.addEventListener("visibilitychange", visible);
   return () => {
     window.removeEventListener("sound", receive);
     document.removeEventListener("visibilitychange", visible);
+    gestures.forEach((k) =>
+      window.removeEventListener(k, resumeOnGesture, true),
+    );
+    if (ac) ac.onstatechange = null;
     clearInterval(timer);
     track?.pause();
-    ac?.close();
+    if (ac?.state !== "closed") void ac?.close();
   };
 }
